@@ -655,7 +655,7 @@ def main():
         "receptek": [export_recipe(x) for x in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "index.html").write_text(build_html(items), encoding="utf-8")
     write_pwa_assets()
-    print("written", OUT / "index.html" + " (PWA assets generated)")
+    print("written", OUT / "index.html", "(PWA assets generated)")
 
 
 if __name__ == "__main__":
