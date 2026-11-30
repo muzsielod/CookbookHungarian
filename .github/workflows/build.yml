@@ -10,11 +10,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: cookbook-build
   cancel-in-progress: true
 
 jobs:
@@ -60,29 +58,11 @@ jobs:
           print(f"Validated {len(recipes)} recipes and all required output files.")
           PY
 
-      - name: Keep build report and source sample
+      - name: Upload the built cookbook
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: szakacskonyv-build
+          name: cookbook-site
           path: dist
           if-no-files-found: ignore
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+          retention-days: 30
