@@ -1,27 +1,39 @@
 # Szakács könyv
 
-Hungarian cookbook web app. The recipes come from the Hungarian Wikibooks cookbook
-(hu.wikibooks.org, "Szakácskönyv"), licensed CC BY-SA 4.0. Every recipe links back to its
-Wikibooks page and to the page history, which lists the authors.
+Hungarian-language cookbook web app.
 
-## Set up (works from a phone browser)
+## Build the app
 
-1. Create a **public** GitHub repository and upload `build.py`, `template.html` and `README.md`.
-2. Add `build.yml` as `.github/workflows/build.yml` (Add file, Create new file, type that path,
-   paste the content).
-3. Settings, Pages, Build and deployment, Source: **GitHub Actions**.
-4. Actions tab, "Build Szakács könyv", Run workflow. It takes a few minutes. The site is then at
-   `https://USERNAME.github.io/REPOSITORY/`. Open it and use "Add to Home screen".
+The GitHub Actions workflow runs automatically when changes are pushed to `main`. You can also start it from the Actions tab with **Build Szakács könyv → Run workflow**.
 
-## If something looks wrong
+After a successful run:
 
-Open the finished run and download the `szakacskonyv-build` artifact. `report.txt` lists the
-counts and the pages that could not be parsed, `raw_sample.json` holds sample pages. Send both
-to Claude to tune the parser.
+1. Open the completed workflow run.
+2. Download the `cookbook-site` artifact.
+3. Unzip it and open `index.html` in a browser.
 
-## Notes
+The artifact is a static website; it does not need a server to run locally.
 
-- Type, category and allergens are detected automatically from the recipe text and can be wrong.
-  Always check the ingredients when allergies matter.
-- `recipes.json` (the recipe data) is CC BY-SA 4.0 (Wikibooks authors): share it under the same
-  licence. The code is yours to license.
+## Recipe sources
+
+The build combines two collections:
+
+- The Hungarian Wikibooks cookbook (`hu.wikibooks.org`), downloaded during each build. These recipes are marked CC BY-SA 4.0 and link back to the original page and author history.
+- Curated Hungarian adaptations of historical Romanian and Transylvanian recipes, stored in `data/romanian_transylvanian_hu.json`. Each entry keeps its original Romanian title, region, source link, historical recipe number, translation note and source-status note.
+
+The initial regional collection is based on Zotti Hodoș's *Poftă Bună!* (Caransebeș, 1902) and the 1842 edition of *200 rețete cercate de bucate* by Mihail Kogălniceanu and Costache Negruzzi. The Hungarian texts are edited adaptations, not literal transcriptions. Where the historic source does not give modern quantities, the amounts are estimates for current home cooking; this is recorded on the recipe itself.
+
+To add a regional recipe, add an entry to `data/romanian_transylvanian_hu.json`. Keep the original title and source attribution, and provide `region`, `source_url`, `source_title`, ingredient and preparation arrays. The builder validates this file before creating the app.
+
+## Publishing a public website
+
+The workflow currently builds and uploads the static site as an artifact; it does not deploy GitHub Pages.
+
+To publish with GitHub Pages, Pages must be enabled in repository Settings and the repository owner needs a GitHub plan that supports Pages for the repository's visibility. A public Pages website is visible to anyone, even when the source repository itself is private. Do not make this repository public unless you are comfortable publishing its source code.
+
+## Important recipe notes
+
+- The app includes both source-transcribed recipes and modernized historical adaptations. Read the source note on each regional recipe.
+- Recipe amounts in historical adaptations may be estimates.
+- Automatically classified categories and allergen indicators are informational only. Always verify ingredients and packaging labels, especially for allergies.
+- For future additions, prefer public-domain historical works or recipes with an explicit open licence. Do not copy modern recipe-site text without permission.
