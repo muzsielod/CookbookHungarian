@@ -297,6 +297,41 @@
       "source_note": "A forrás szerinti változat savanyú káposztalevelet, sertéshúst, rizst, hagymát, paradicsomot, füstölt pancettát, kaprot és babérlevelet használ; a töltelék kis lángon, körülbelül 3 órán át fő. A puliszka a forrásban említett hagyományos köret.",
       "source_license": "CC BY-SA 4.0 (Dicesia). A magyar átdolgozást is CC BY-SA 4.0 licenc alatt kell továbbadni.",
       "translation_status": "Magyar nyelvű, szerkesztett fordítás; a mértékegységeket és a konyhai megfogalmazást egységesítettem."
+    },
+    {
+      "n": "Román miccs (mici) – fokhagymás grillhús",
+      "original_name": "Mici",
+      "t": "fo",
+      "c": "marha",
+      "a": "",
+      "i": [
+        "500 g darált marhahús",
+        "300 g darált bárányhús",
+        "200 g darált sertéshús",
+        "6 gerezd fokhagyma",
+        "1 tk szódabikarbóna",
+        "1 tk szárított kakukkfű",
+        "1 tk őrölt kömény",
+        "200 ml húsalaplé",
+        "só, frissen őrölt bors",
+        "mustár a tálaláshoz"
+      ],
+      "m": [
+        "A háromféle darált húst tedd egy nagy tálba. Add hozzá a zúzott fokhagymát, a szódabikarbónát, a kakukkfüvet, a köményt, a sót és a borsot.",
+        "A hideg alaplevet fokozatosan dolgozd a húsba, közben alaposan gyúrd össze, hogy jól formázható, egységes masszát kapj.",
+        "Fedd le, és hűtőben pihentesd legalább 12 órán át.",
+        "Nedves kézzel formázz körülbelül 8–10 cm hosszú, vastagabb hengereket.",
+        "Forró grillrácson vagy grillserpenyőben süsd 8–10 percig, gyakran forgatva, amíg minden oldaluk átsül és megpirul. Darált húsnál a belső hőmérséklet érje el a biztonságos 71 °C-ot marha/sertés, illetve 74 °C-ot szárnyas esetén; ennél a marha-bárány-sertés keveréknél legalább 71 °C legyen.",
+        "Mustárral, friss kenyérrel és savanyúsággal tálald."
+      ],
+      "region": "Románia – Bukarest",
+      "origin": "Bukarest",
+      "source_url": "https://dicesia.com/receta/mici",
+      "source_title": "Dicesia: Mici (Románia, Bukarest)",
+      "source_credit": "Névtelen közreműködő; Archivo Sabormundi; 2026. október 4.",
+      "source_note": "A forrás szerinti keverék marha-, bárány- és sertéshúst, fokhagymát, szódabikarbónát, kakukkfüvet, köményt és alaplevet tartalmaz. A massza hűtőben 12 órát pihen, majd grillen sül meg.",
+      "source_license": "CC BY-SA 4.0 (Dicesia). A magyar átdolgozást is CC BY-SA 4.0 licenc alatt kell továbbadni.",
+      "translation_status": "Magyar nyelvű, szerkesztett fordítás; a mértékegységeket és a konyhai megfogalmazást egységesítettem."
     }
   ]
 }
