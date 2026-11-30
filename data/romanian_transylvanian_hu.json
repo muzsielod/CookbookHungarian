@@ -262,6 +262,41 @@
       "source_note": "A történeti recept káposztát, karalábét, répát, burgonyát és gombát pirít, szerecsendióval ízesít, majd alaplében főz. A mennyiségek mai adagokra szerkesztett becslések.",
       "source_license": "Az 1842-es eredeti mű közkincs; a közös szerzőségű mű védelmi ideje az utolsóként elhunyt szerző halálától számított 70 év.",
       "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Kolozsvári sarmale paradicsommal és füstölt szalonnával",
+      "original_name": "Sarmale (Cluj)",
+      "t": "fo",
+      "c": "sertes",
+      "a": "",
+      "i": [
+        "1 nagy savanyúkáposzta-fej",
+        "800 g darált sertéshús",
+        "100 g rizs",
+        "2 közepes vöröshagyma",
+        "400 g darabolt vagy passzírozott paradicsom",
+        "200 g füstölt szalonna",
+        "1 kis csokor kapor",
+        "2 db babérlevél",
+        "só, frissen őrölt bors"
+      ],
+      "m": [
+        "Válaszd le a nagy savanyúkáposzta-leveleket. Ha túl sósak vagy savanyúak, röviden öblítsd át, majd vágd ki vagy vékonyítsd el a vastag ereket. A maradék káposztát aprítsd fel.",
+        "Keverd össze a darált sertéshúst az átmosott rizzsel, az apróra vágott hagymával, a finomra vágott kaporral, sóval és borssal.",
+        "A tölteléket oszd el a leveleken, hajtsd be a széleket, majd tekerd fel szorosan.",
+        "Egy vastag aljú fazék aljára tegyél aprókáposztát és néhány szelet füstölt szalonnát. Sorakoztasd rá a töltelékeket, közéjük is tegyél szalonnát, majd add hozzá a babérlevelet.",
+        "Öntsd rá a paradicsomot, és egészítsd ki annyi vízzel, hogy a töltelékeket majdnem ellepje.",
+        "Fedő alatt, nagyon kis lángon főzd körülbelül 3 órán át, amíg a káposzta és a rizs teljesen megpuhul. Óvatosan pótold a folyadékot, ha szükséges.",
+        "Melegen, a saját paradicsomos szaftjával és hagyományosan puliszkával tálald."
+      ],
+      "region": "Erdély – Kolozsvár (Cluj)",
+      "origin": "Kolozsvár, Erdély",
+      "source_url": "https://dicesia.com/receta/sarmale",
+      "source_title": "Dicesia: Sarmale (Cluj, Transilvania)",
+      "source_credit": "Névtelen közreműködő; Archivo Sabormundi; 2026. október 4.",
+      "source_note": "A forrás szerinti változat savanyú káposztalevelet, sertéshúst, rizst, hagymát, paradicsomot, füstölt pancettát, kaprot és babérlevelet használ; a töltelék kis lángon, körülbelül 3 órán át fő. A puliszka a forrásban említett hagyományos köret.",
+      "source_license": "CC BY-SA 4.0 (Dicesia). A magyar átdolgozást is CC BY-SA 4.0 licenc alatt kell továbbadni.",
+      "translation_status": "Magyar nyelvű, szerkesztett fordítás; a mértékegységeket és a konyhai megfogalmazást egységesítettem."
     }
   ]
 }
