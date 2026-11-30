@@ -330,6 +330,53 @@ def item_of(r, t, c, a):
     return it
 
 
+
+def load_regional_recipes():
+    """Load reviewed Hungarian adaptations with per-recipe source and region metadata."""
+    path = pathlib.Path("data/romanian_transylvanian_hu.json")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    recipes = data.get("recipes") if isinstance(data, dict) else None
+    if not isinstance(recipes, list):
+        raise SystemExit("Regional recipe file must contain a 'recipes' list")
+
+    required = ("n", "t", "c", "i", "m", "region", "source_url", "source_title")
+    out = []
+    for index, recipe in enumerate(recipes, start=1):
+        missing = [key for key in required if not recipe.get(key)]
+        if missing:
+            raise SystemExit(
+                f"Regional recipe #{index} is missing: {', '.join(missing)}"
+            )
+        if recipe["t"] not in {"elo", "leves", "fo", "des", "egyeb"}:
+            raise SystemExit(f"Regional recipe #{index} has an invalid type")
+        if recipe["c"] not in {"hal", "csirke", "szarnyas", "sertes", "marha", "borju", "vad", "vega", "egyeb"}:
+            raise SystemExit(f"Regional recipe #{index} has an invalid category")
+        if not isinstance(recipe["i"], list) or not recipe["i"]:
+            raise SystemExit(f"Regional recipe #{index} must have ingredients")
+        if not isinstance(recipe["m"], list) or not recipe["m"]:
+            raise SystemExit(f"Regional recipe #{index} must have preparation steps")
+        if not recipe["source_url"].startswith(("https://", "http://")):
+            raise SystemExit(f"Regional recipe #{index} has an invalid source URL")
+
+        item = {
+            "n": recipe["n"][:90],
+            "t": recipe["t"],
+            "c": recipe["c"],
+            "a": recipe.get("a", ""),
+            "i": "|".join(recipe["i"]),
+            "m": "|".join(recipe["m"]),
+            "u": "",
+        }
+        for key in (
+            "region", "origin", "original_name", "source_url", "source_title",
+            "source_credit", "source_note", "source_license", "translation_status",
+        ):
+            if recipe.get(key):
+                item[key] = recipe[key]
+        out.append(item)
+
+    return out
+
 def build_html(items):
     tpl = pathlib.Path("template.html").read_text(encoding="utf-8")
     data = ",".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items)
@@ -353,7 +400,11 @@ def selftest():
     assert len(b[0]["i"]) == 4 and b[0]["i"][2] == "1 fej hagyma (nagy)", b[0]["i"]
     assert analyze(b[1]) == ("fo", "hal", ["Glutén", "Tojás", "Hal"]), analyze(b[1])
     assert parse_page("Szakácskönyv/Tudnivalók", "Csak szöveg, nincs recept.") == []
-    print("selftest ok")
+    regional = load_regional_recipes()
+    assert len(regional) >= 8, f"Expected at least 8 curated regional recipes, got {len(regional)}"
+    assert any("Erdély" in x.get("region", "") for x in regional)
+    assert any("Moldva" in x.get("region", "") for x in regional)
+    print(f"selftest ok; {len(regional)} regional Hungarian adaptations")
 
 
 def main():
@@ -381,9 +432,19 @@ def main():
             seen.add(key)
             t, c, a = analyze(r)
             items.append(item_of(r, t, c, a))
+    regional_items = load_regional_recipes()
+    for item in regional_items:
+        key = nz(item["n"]) + "|" + nz(item["i"].split("|")[0])
+        if key in seen:
+            rep["duplicates"] += 1
+            continue
+        seen.add(key)
+        items.append(item)
+    rep["regional"] = len(regional_items)
     items.sort(key=lambda x: nz(x["n"]))
     lines = [f"pages: {rep['pages']}", f"redirects: {rep['redirects']}", f"duplicates: {rep['duplicates']}",
-             f"recipes: {len(items)}", f"pages with a Hozzávalók marker but no recipe parsed: {len(miss)}",
+             f"recipes: {len(items)}", f"regional recipes: {rep['regional']}",
+             f"pages with a Hozzávalók marker but no recipe parsed: {len(miss)}",
              "types: " + str(Counter(x["t"] for x in items)), "categories: " + str(Counter(x["c"] for x in items)),
              "gluten-free: " + str(sum("Glutén" not in x["a"] for x in items)), "", "unparsed pages:"] + miss[:80]
     (OUT / "report.txt").write_text("\n".join(lines), encoding="utf-8")
@@ -396,15 +457,30 @@ def main():
         if len(items) < 50:
             sys.exit("Too few recipes parsed, check dist/report.txt and dist/raw_sample.json")
     base = "https://hu.wikibooks.org/"
+
+    def export_recipe(x):
+        recipe = {
+            "cim": x["n"], "tipus": x["t"], "kategoria": x["c"],
+            "allergenek": x["a"].split(",") if x["a"] else [],
+            "hozzavalok": x["i"].split("|"), "elkeszites": x["m"].split("|"),
+        }
+        if x.get("u"):
+            page = x["u"].replace(" ", "_")
+            recipe["forras_url"] = base + "wiki/" + urllib.parse.quote(page)
+            recipe["szerzok_url"] = base + "w/index.php?title=" + urllib.parse.quote(page) + "&action=history"
+        for key in (
+            "region", "origin", "original_name", "source_url", "source_title",
+            "source_credit", "source_note", "source_license", "translation_status",
+        ):
+            if x.get(key):
+                recipe[key] = x[key]
+        return recipe
+
     (OUT / "recipes.json").write_text(json.dumps({
-        "forras": "Wikikönyvek (hu.wikibooks.org), Szakácskönyv", "licenc": "CC BY-SA 4.0",
+        "forras": "Wikikönyvek, valamint történeti román és erdélyi szakácskönyvek",
+        "licenc": "A licencet és a forrást receptenkként tüntetjük fel.",
         "letoltve": time.strftime("%Y-%m-%d"),
-        "receptek": [{"cim": x["n"], "tipus": x["t"], "kategoria": x["c"],
-                      "allergenek": x["a"].split(",") if x["a"] else [], "hozzavalok": x["i"].split("|"),
-                      "elkeszites": x["m"].split("|"),
-                      "forras_url": base + "wiki/" + urllib.parse.quote(x["u"].replace(" ", "_")),
-                      "szerzok_url": base + "w/index.php?title=" + urllib.parse.quote(x["u"].replace(" ", "_"))
-                      + "&action=history"} for x in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "receptek": [export_recipe(x) for x in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "index.html").write_text(build_html(items), encoding="utf-8")
     print("written", OUT / "index.html")
 
