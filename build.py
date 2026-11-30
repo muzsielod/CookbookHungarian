@@ -369,7 +369,7 @@ def load_regional_recipes():
         }
         for key in (
             "region", "origin", "original_name", "source_url", "source_title",
-            "source_credit", "source_note", "source_license", "translation_status",
+            "source_credit", "source_note", "source_license", "source_license_url", "translation_status",
         ):
             if recipe.get(key):
                 item[key] = recipe[key]
@@ -470,7 +470,7 @@ def main():
             recipe["szerzok_url"] = base + "w/index.php?title=" + urllib.parse.quote(page) + "&action=history"
         for key in (
             "region", "origin", "original_name", "source_url", "source_title",
-            "source_credit", "source_note", "source_license", "translation_status",
+            "source_credit", "source_note", "source_license", "source_license_url", "translation_status",
         ):
             if x.get(key):
                 recipe[key] = x[key]
