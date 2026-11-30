@@ -12,7 +12,7 @@ import json, pathlib, random, re, sys, time, unicodedata, urllib.parse, urllib.r
 from collections import Counter
 
 API = "https://hu.wikibooks.org/w/api.php"
-UA = "SzakacsKonyvBuilder/1.0 (open-source cookbook built with GitHub Actions)"
+UA = "CookbookHungarian/1.1 (https://github.com/muzsielod/CookbookHungarian; contact: https://github.com/muzsielod)"
 PREFIX = "Szakácskönyv/"
 OUT = pathlib.Path("dist")
 
@@ -24,19 +24,62 @@ def nz(s):
 
 # ---------------------------------------------------------------- download
 def api(params):
+    """Call the Wikimedia API politely, identifying this app and respecting rate limits."""
     q = urllib.parse.urlencode(dict(params, format="json", formatversion="2", maxlag="5"))
-    for k in range(6):
+    attempts = 7
+    for attempt in range(attempts):
+        retry_after = None
         try:
-            req = urllib.request.Request(API + "?" + q, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                d = json.load(r)
+            req = urllib.request.Request(
+                API + "?" + q,
+                headers={"User-Agent": UA, "Accept": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=60) as response:
+                d = json.load(response)
+                headers = response.headers
             if "error" not in d:
                 return d
-            print("API error:", d["error"], file=sys.stderr)
-        except Exception as e:
-            print("retry", k, e, file=sys.stderr)
-        time.sleep(3 * (k + 1))
-    sys.exit("API request failed")
+
+            error = d["error"]
+            if error.get("code") not in {"maxlag", "ratelimited", "readonly"}:
+                sys.exit(f"Wikimedia API error: {error}")
+            retry_after = headers.get("Retry-After")
+            if error.get("code") == "maxlag" and error.get("lag") is not None:
+                retry_after = max(float(retry_after or 0), float(error["lag"]) + 1)
+            reason = error
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {429, 502, 503, 504}:
+                sys.exit(f"Wikimedia HTTP error {exc.code}: {exc.reason}")
+            retry_after = exc.headers.get("Retry-After")
+            reason = f"HTTP {exc.code}: {exc.reason}"
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            reason = str(exc)
+
+        if attempt == attempts - 1:
+            break
+
+        # Wikimedia asks clients to wait at least five seconds when Retry-After
+        # is absent, and to use exponential backoff for repeated failures.
+        fallback = min(300, max(5, 5 * (2 ** attempt)))
+        delay = fallback
+        if retry_after:
+            try:
+                delay = max(fallback, float(retry_after))
+            except (TypeError, ValueError):
+                try:
+                    from email.utils import parsedate_to_datetime
+                    delay = max(fallback, parsedate_to_datetime(retry_after).timestamp() - time.time())
+                except (TypeError, ValueError, OverflowError):
+                    delay = fallback
+        delay = max(5, delay)
+        print(
+            f"Wikimedia API request failed ({reason}); retrying in {delay:.0f}s "
+            f"({attempt + 1}/{attempts - 1})",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+
+    sys.exit(f"Wikimedia API request failed after {attempts} attempts: {reason}")
 
 
 def fetch_pages():
