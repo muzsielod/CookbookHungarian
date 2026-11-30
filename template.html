@@ -54,16 +54,17 @@ a{color:var(--rim)}.gh{list-style:none;font-weight:700;margin-top:.8em}.more{gri
 <h2>Receptek</h2>
 <div class="f">
 <input id="q" type="search" placeholder="Keresés…" aria-label="Keresés">
-<select id="qm" aria-label="Keresés helye"><option value="m">Keresés mindenben<option value="n">Csak névben<option value="i">Csak hozzávalóban<option value="a">Csak allergénben</select>
+<select id="qm" aria-label="Keresés helye"><option value="m">Keresés mindenben<option value="n">Csak névben<option value="i">Csak hozzávalóban<option value="a">Csak allergénben<option value="r">Csak tájegységben</select>
 <select id="ft" aria-label="Típus"></select>
 <select id="fc" aria-label="Kategória"></select>
+<select id="fr" aria-label="Tájegység"></select>
 <select id="so" aria-label="Rendezés"><option value="n">Név A–Z<option value="z">Név Z–A<option value="t">Típus szerint<option value="i">Hozzávalók száma<option value="l">Allergének száma</select>
 </div>
 <label class="gl"><input type="checkbox" id="gf">Csak gluténmentes</label>
 <details><summary>Allergén kizárása</summary><div id="al"></div></details>
 <p class="mu" id="cn"></p>
 <div id="out"></div>
-<p><small>A receptek a Wikikönyvek Szakácskönyv gyűjteményéből származnak (hu.wikibooks.org), CC BY-SA 4.0 licenc alatt, mindegyik saját forráslinkkel. A típust, a kategóriát és az allergéneket automatikusan, a hozzávalók szavai alapján határoztuk meg, ezért tévedhetnek: allergia esetén mindig ellenőrizd a hozzávalókat és a csomagolás címkéjét.</small></p>
+<p><small>A gyűjtemény Wikikönyvek-recepteket és történeti román, illetve erdélyi szakácskönyvekből készített magyar adaptációkat tartalmaz. Minden receptnél külön látható a forrás, a tájegység és az átdolgozás jellege. A mennyiségek egy része mai konyhai adagokra becsült; az allergénjelölések tájékoztató jellegűek, ezért allergia esetén mindig ellenőrizd a hozzávalókat és a csomagolás címkéjét.</small></p>
 </main>
 <dialog id="dg"></dialog>
 <script>
@@ -90,20 +91,22 @@ R=[
 const nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),
 G=r=>!r.a.includes("Glutén"),
 pl=r=>`<span class=p>${r.k?`<img src="${r.k}" alt="">`:E[r.c]}</span>`,
-sub=r=>T[r.t]+", "+C[r.c].toLowerCase(),
+sub=r=>T[r.t]+", "+C[r.c].toLowerCase()+(r.region?", "+r.region:""),
 op=o=>Object.entries(o).map(([k,v])=>`<option value=${k}>${v}</option>`).join("");
-R.forEach((r,x)=>{r.id=x;r.a=r.a?r.a.split(","):[];r.i=r.i.split("|");r.m=r.m.split("|");r.s={n:nz(r.n),i:nz(r.i.join(" ")),a:nz(r.a.join(" "))}});
+R.forEach((r,x)=>{r.id=x;r.a=r.a?r.a.split(","):[];r.i=r.i.split("|");r.m=r.m.split("|");r.s={n:nz(r.n),i:nz(r.i.join(" ")),a:nz(r.a.join(" ")),region:nz((r.region||"")+" "+(r.origin||"")+" "+(r.original_name||""))}});
 $("ft").innerHTML='<option value="">Minden típus</option>'+op(T);
 $("fc").innerHTML='<option value="">Minden kategória</option>'+op(C);
 $("al").innerHTML=AL.map(a=>`<label><input type=checkbox value=${a}>${a}</label>`).join("");
+const regions=[...new Set(R.map(r=>r.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"hu"));
+$("fr").innerHTML='<option value="">Minden tájegység</option>'+regions.map(r=>`<option value="${r}">${r}</option>`).join("");
 const cd=r=>`<button class=r onclick="sh(${r.id})">${pl(r)}<span><b>${r.n}</b><small>${sub(r)}</small></span>${G(r)?"<span class=gf>gluténmentes</span>":""}</button>`;
-function sh(x){const r=R[x],u=r.u?r.u.replace(/ /g,"_"):"",W="https://hu.wikibooks.org/";$("dg").innerHTML=`<button class=x aria-label="Bezárás" onclick="$('dg').close()">✕</button><div class=hd>${pl(r)}<h2>${r.n}</h2><small>${sub(r)}</small>${G(r)?" <span class=gf>gluténmentes</span>":""}</div><h3>Hozzávalók</h3><ul>${r.i.map(v=>`<li${v.endsWith(":")?" class=gh":""}>${v}</li>`).join("")}</ul><h3>Allergének</h3><p>${r.a.join(", ")||"Nincs jelölt allergén."}${u?"<br><small>Automatikus jelölés a hozzávalók alapján, ellenőrizd a címkéket.</small>":""}</p><h3>Elkészítés</h3><ol>${r.m.map(v=>`<li>${v}</li>`).join("")}</ol>${r.z?`<h3>Megjegyzés</h3><p>${r.z.split("|").join(" ")}</p>`:""}<p><small>${u?`Forrás: <a href="${W}wiki/${encodeURI(u)}" target=_blank rel=noopener>Wikikönyvek, ${r.u}</a> (<a href="${W}w/index.php?title=${encodeURIComponent(u)}&amp;action=history" target=_blank rel=noopener>szerzők</a>), CC BY-SA 4.0 licenc.${r.f?" Eredeti forrás: "+r.f+".":""}`:"Saját szerkesztésű recept, hagyományos módszer alapján."}</small></p>`;$("dg").showModal()}
+function sh(x){const r=R[x],u=r.u?r.u.replace(/ /g,"_"):"",W="https://hu.wikibooks.org/";$("dg").innerHTML=`<button class=x aria-label="Bezárás" onclick="$('dg').close()">✕</button><div class=hd>${pl(r)}<h2>${r.n}</h2><small>${sub(r)}</small>${G(r)?" <span class=gf>gluténmentes</span>":""}</div><h3>Hozzávalók</h3><ul>${r.i.map(v=>`<li${v.endsWith(":")?" class=gh":""}>${v}</li>`).join("")}</ul><h3>Allergének</h3><p>${r.a.join(", ")||"Nincs jelölt allergén."}${u?"<br><small>Automatikus jelölés a hozzávalók alapján, ellenőrizd a címkéket.</small>":""}</p><h3>Elkészítés</h3><ol>${r.m.map(v=>`<li>${v}</li>`).join("")}</ol>${r.z?`<h3>Megjegyzés</h3><p>${r.z.split("|").join(" ")}</p>`:""}<p><small>${r.source_url?`Történeti forrás: <a href="${r.source_url}" target=_blank rel=noopener>${r.source_title||r.original_name||"Eredeti szakácskönyv"}</a>. ${r.source_credit||""}<br>${r.source_note||""}<br>${r.translation_status||""}<br>${r.source_license||""}`:u?`Forrás: <a href="${W}wiki/${encodeURI(u)}" target=_blank rel=noopener>Wikikönyvek, ${r.u}</a> (<a href="${W}w/index.php?title=${encodeURIComponent(u)}&amp;action=history" target=_blank rel=noopener>szerzők</a>), CC BY-SA 4.0 licenc.${r.f?" Eredeti forrás: "+r.f+".":""}`:"Saját szerkesztésű recept, hagyományos módszer alapján."}</small></p>`;$("dg").showModal()}
 let shown=60;
 function go(keep){if(!keep)shown=60;
-const q=nz($("q").value.trim()),m=$("qm").value,t=$("ft").value,c=$("fc").value,k=$("so").value,g=$("gf").checked,
+const q=nz($("q").value.trim()),m=$("qm").value,t=$("ft").value,c=$("fc").value,region=$("fr").value,k=$("so").value,g=$("gf").checked,
 x=[...document.querySelectorAll("#al input:checked")].map(i=>i.value),
 nm=(a,b)=>a.n.localeCompare(b.n,"hu"),ty=Object.keys(T),
-L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:r.s.n+" "+r.s.i+" "+r.s.a).includes(q)));
+L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!region||r.region==region)&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:m=="r"?r.s.region:r.s.n+" "+r.s.i+" "+r.s.a+" "+r.s.region).includes(q)));
 L.sort((a,b)=>k=="z"?nm(b,a):k=="t"?ty.indexOf(a.t)-ty.indexOf(b.t)||nm(a,b):k=="i"?a.i.length-b.i.length||nm(a,b):k=="l"?a.a.length-b.a.length||nm(a,b):nm(a,b));
 $("cn").textContent=L.length+" recept";
 $("out").innerHTML=L.slice(0,shown).map(r=>cd(r)).join("")+(L.length>shown?`<button class=more onclick="shown+=60;go(1)">További receptek (${L.length-shown})</button>`:"")||"<p class=mu>Nincs találat. Próbálj kevesebb szűrőt használni.</p>"}
