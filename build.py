@@ -483,16 +483,21 @@ def write_pwa_assets():
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    service_worker = r'''const CACHE_NAME = "szakacs-konyv-v1";
+    service_worker = r'''const CACHE_NAME = "szakacs-konyv-v2";
+const APP_FILES = ["/", "/manifest.webmanifest", "/app-recipes.json", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", event => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_FILES);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith("szakacs-konyv-") && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -502,25 +507,26 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) {
+      event.waitUntil(fetch(request).then(response => {
+        if (response.ok) return cache.put(request, response.clone());
+      }).catch(() => {}));
+      return cached;
+    }
     try {
       const response = await fetch(request);
-      if (response.ok) {
-        try { await cache.put(request, response.clone()); } catch (_) {}
-      }
+      if (response.ok) await cache.put(request, response.clone());
       return response;
     } catch (_) {
-      const cached = await cache.match(request);
-      if (cached) return cached;
       if (request.mode === "navigate") {
         const home = await cache.match("/");
         if (home) return home;
       }
       return new Response("Offline – csatlakozz az internethez, majd próbáld újra.", {
-        status: 503,
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
+        status: 503, headers: {"Content-Type":"text/plain; charset=utf-8"}
       });
     }
   })());
@@ -562,8 +568,7 @@ if ("serviceWorker" in navigator) {
 
 def build_html(items):
     tpl = pathlib.Path("template.html").read_text(encoding="utf-8")
-    data = ",".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items)
-    return tpl.replace("/*END*/", data.replace("</", "<\\/") + ",")
+    return tpl.replace("/*END*/", "")
 
 
 def selftest():
@@ -677,6 +682,9 @@ def main():
         "licenc": "A licencet és a forrást receptenkként tüntetjük fel.",
         "letoltve": time.strftime("%Y-%m-%d"),
         "receptek": [export_recipe(x) for x in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / "app-recipes.json").write_text(
+        json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
     (OUT / "index.html").write_text(build_html(items), encoding="utf-8")
     write_pwa_assets()
     print("written", OUT / "index.html", "(PWA assets generated)")
