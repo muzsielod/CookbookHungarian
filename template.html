@@ -87,7 +87,7 @@ FAVORITES_KEY="szakacskonyv-favorites-v1";
 function loadFavorites(){try{const v=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");return new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"):[])}catch(_){return new Set()}}
 let favorites=loadFavorites();
 /* n név, t típus, c kategória, a allergének (,), i hozzávalók (|), m lépések (|), k kép (data URI, opcionális) */
-R=[
+const R=[
 {n:"Körözött",t:"elo",c:"vega",a:"Tej",i:"250 g tehéntúró|100 g vaj|1 db kisebb vöröshagyma|2 ek tejföl|1 ek pirospaprika|1 kk őrölt kömény|só",m:"A vajat hagyd szobahőmérsékleten megpuhulni.|A túrót törd össze villával, keverd a vajhoz és a tejfölhöz.|Add hozzá a lereszelt hagymát, a paprikát, a köményt és a sót.|Hűtőben pihentesd 1 órát, majd kenyérrel és zöldségekkel tálald."},
 {n:"Rántott gombafej",t:"elo",c:"vega",a:"Glutén,Tojás",i:"500 g nagy csiperkegomba|100 g finomliszt|2 db tojás|120 g zsemlemorzsa|sütőolaj|1 db citrom|só",m:"A gombafejeket tisztítsd meg, enyhén sózd meg.|Forgasd meg lisztben, felvert tojásban, majd zsemlemorzsában.|Bő, forró olajban süsd aranybarnára mindkét oldalukat.|Papírtörlőn csepegtesd le, citrommal tálald."},
 {n:"Tonhalkrém",t:"elo",c:"hal",a:"Hal,Tej",i:"2 db tonhalkonzerv (kb. 300 g)|80 g vaj|2 ek tejföl|1 db kisebb lilahagyma|1 db citrom leve|só, bors",m:"A tonhalat csepegtesd le, villával törd péppé.|Keverd össze a puha vajjal és a tejföllel.|Add hozzá az apróra vágott hagymát és a citromlevet, sózd, borsozd.|Hűtsd le, pirítóssal vagy friss zöldséggel kínáld."},
