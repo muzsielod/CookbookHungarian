@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "description": "Saját megfogalmazású magyar adaptációk történeti román és erdélyi szakácskönyvekből. A mennyiségek részben mai adagokra szerkesztett becslések.",
+  "recipes": [
+    {
+      "n": "Erdélyi töltött káposzta aprókáposztával",
+      "original_name": "Varză ardelenească",
+      "t": "fo",
+      "c": "sertes",
+      "a": "Tojás,Tej",
+      "i": [
+        "12–16 nagy savanyúkáposzta-levél",
+        "600 g zsírosabb darált sertéshús",
+        "150 g rizs",
+        "1 nagy vöröshagyma",
+        "1 ek sertészsír",
+        "500 g savanyú káposzta, vékonyra vágva",
+        "150 g füstölt szalonna vagy füstölt hús",
+        "1 db tojás",
+        "só, frissen őrölt bors",
+        "Tálaláshoz: 200 g tejföl"
+      ],
+      "m": [
+        "A savanyú káposztafejről válaszd le az ép leveleket. A vastag ereket vékonyítsd el; a maradék leveleket vágd finomra.",
+        "A finomra vágott hagymát zsíron dinszteld meg, add hozzá az átmosott rizst, és röviden pirítsd. Hűtsd langyosra.",
+        "Keverd össze a rizses hagymát a darált hússal, a tojással, sóval és borssal.",
+        "A tölteléket oszd el a leveleken, hajtsd be a széleket, majd tekerd fel.",
+        "Egy vastag aljú fazékba tegyél aprókáposztát, erre sorakoztasd a töltelékeket. Közéjük és a tetejükre tegyél füstölt szalonnát vagy húst.",
+        "Önts alá annyi vizet, hogy majdnem ellepje. Kis lángon, lefedve főzd körülbelül 2,5–3 órán át; szükség esetén pótold a forró vizet.",
+        "Tejföllel és a főzőléből kanalazott szafttal tálald."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "185. recept: Varză ardelenească",
+      "source_note": "A régi leírás alapján készült, mai konyhai mennyiségekre és eljárásra szerkesztett magyar adaptáció.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Kolozsvári rakott káposzta – 1902-es változat",
+      "original_name": "Varză ca la Cluj",
+      "t": "fo",
+      "c": "sertes",
+      "a": "Tej",
+      "i": [
+        "800 g savanyú káposzta, vékonyra vágva",
+        "350 g darált sertéshús",
+        "250 g darált marhahús",
+        "180 g rizs",
+        "100 g füstölt szalonna",
+        "1 nagy vöröshagyma",
+        "2 ek sertészsír",
+        "250 g tejföl",
+        "só, frissen őrölt bors"
+      ],
+      "m": [
+        "A savanyú káposztát kóstold meg; ha túl savanyú, öblítsd át és jól csöpögtesd le.",
+        "A hagymát és a szalonnát aprítsd fel, majd zsíron pirítsd meg. Add hozzá a kétféle darált húst, sózd, borsozd, és pirítsd fehéredésig.",
+        "Keverd a húshoz az átmosott rizst, majd adj hozzá kevés vizet, és párold 8–10 percig.",
+        "Egy tűzálló edény aljára teríts egy réteg káposztát, erre kerüljön a húsos-rizses keverék és néhány kanál tejföl.",
+        "Rétegezd tovább, amíg az alapanyagok elfogynak; a tetejére káposzta és tejföl kerüljön.",
+        "180 °C-ra előmelegített sütőben, lefedve süsd 35 percig, majd fedő nélkül további 15–20 percig, amíg a teteje megpirul."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Kolozsvár, Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "188. recept: Varză ca la Cluj",
+      "source_note": "A történeti recept rétegezett savanyú káposztát, sertés- és marhahúst, rizst, szalonnát és tejfölt ír le. A mennyiségek mai adagokra szerkesztett becslések.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Párolt savanyú káposzta füstölt hússal",
+      "original_name": "Varză călită",
+      "t": "fo",
+      "c": "sertes",
+      "a": "",
+      "i": [
+        "1 kg savanyú káposzta",
+        "1 közepes vöröshagyma",
+        "2–3 ek sertészsír",
+        "500 g füstölt oldalas vagy füstölt kolbász",
+        "1–2 dl víz vagy alaplé",
+        "frissen őrölt bors"
+      ],
+      "m": [
+        "Ha a káposzta túl savanyú, röviden öblítsd át, majd alaposan nyomkodd ki.",
+        "A hagymát vágd finomra, és zsíron dinszteld üvegesre.",
+        "Add hozzá a vékonyra vágott káposztát, és közepes lángon pirítsd 8–10 percig.",
+        "Önts alá kevés vizet vagy alaplevet, fedd le, és kis lángon párold 35–45 percig. Időnként keverd át.",
+        "A füstölt oldalast külön főzd puhára, vagy a füstölt kolbászt karikázva pirítsd meg. A kész káposztával együtt tálald."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "190. recept: Varză călită",
+      "source_note": "A történeti leírás zsíron pirított savanyú káposztát ajánl füstölt oldalassal vagy kolbásszal; az idő és az adagok mai konyhához igazítottak.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Erdélyi párolt friss káposzta boros-tejfölös mártással",
+      "original_name": "Varză dulce (nemurată)",
+      "t": "fo",
+      "c": "sertes",
+      "a": "Tej,Tojás",
+      "i": [
+        "1 közepes fej friss fejes káposzta",
+        "120 g füstölt szalonna",
+        "400 g félig előfőzött sertés- vagy marhahús",
+        "1 vöröshagyma",
+        "500 ml húslevesalaplé",
+        "1 kis csokor kapor",
+        "2–3 ág kakukkfű",
+        "100 ml száraz fehérbor",
+        "3 db tojássárgája",
+        "3 ek tejföl",
+        "só, bors"
+      ],
+      "m": [
+        "A káposztát vágd 8 cikkre, és forrásban lévő vízben 3–4 percig blansírozd. Szűrd le.",
+        "A szalonnát és a hagymát aprítsd fel, majd egy nagy lábasban pirítsd meg.",
+        "Tedd a lábasba a káposztacikkeket és a félig előfőzött húst. Öntsd fel annyi alaplével, hogy az edény alján legyen bőven szaft; add hozzá a kaprot, a kakukkfüvet, a sót és a borsot.",
+        "Fedő alatt, kis lángon párold. Ne kevergesd erősen; inkább időnként rázd meg az edényt.",
+        "Amikor a káposzta majdnem puha, öntsd hozzá a fehérbort, és főzd készre.",
+        "A tojássárgáját keverd simára a tejföllel, majd fokozatosan adj hozzá néhány kanál forró főzőlevet. Hőkiegyenlítés után húzd le a lábast a tűzről, és keverd a mártást az ételhez; ne forrald."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "191–192. receptek: Varză dulce (nemurată)",
+      "source_note": "A régi leírás friss káposztát, félig főtt húst, szalonnát, kaprot, kakukkfüvet, bort és tojássárgájás-tejfölös befejezést használ. A mennyiségek mai adagokra szerkesztett becslések.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Erdélyi párolt bárány",
+      "original_name": "Friptură de miel",
+      "t": "fo",
+      "c": "vad",
+      "a": "",
+      "i": [
+        "1,5 kg báránycomb vagy lapocka",
+        "2 ek sertészsír vagy tisztított vaj",
+        "150 ml húslevesalaplé vagy forró víz",
+        "só, bors"
+      ],
+      "m": [
+        "A bárányt tisztítsd meg, sózd be, és tedd fedeles, vastag falú sütőedénybe.",
+        "Forrósítsd fel a zsírt, és öntsd a húsra. Közepes lángon minden oldalát pirítsd meg.",
+        "Önts alá kevés forró alaplevet vagy vizet, fedd le, és 160 °C-os sütőben párold puhára, körülbelül 1,5–2 órán át.",
+        "Sütés közben időnként locsold meg a saját szaftjával; szükség esetén pótold a folyadékot.",
+        "A fedőt az utolsó 15 percre vedd le, hogy a hús megpiruljon. Pörkölt szafttal, burgonyával vagy zöldborsóval tálald."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "194. recept: Friptură de miel",
+      "source_note": "A történeti recept a bárány fedő alatti, forró zsírral indított párolását és gyakori saját szafttal locsolását írja le. A hőfok és az idő mai sütőre adaptált.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Töltött báránycomb",
+      "original_name": "Miel umplut și fript",
+      "t": "fo",
+      "c": "vad",
+      "a": "Glutén,Tej,Tojás",
+      "i": [
+        "1 db báránycomb, kb. 1,5–1,8 kg",
+        "100 g szikkadt fehér kenyérbél",
+        "100 ml tej",
+        "2 db bárányvese, finomra vágva",
+        "1 kis vöröshagyma",
+        "1 ek sertészsír",
+        "1 kis csokor petrezselyem",
+        "1 db tojás",
+        "só, bors"
+      ],
+      "m": [
+        "A kenyérbelet áztasd tejbe, majd alaposan nyomkodd ki.",
+        "A finomra vágott hagymát zsíron dinszteld meg. Add hozzá a felaprított vesét, és pirítsd át.",
+        "Keverd össze a vesés hagymát a kenyérrel, a petrezselyemmel, a tojással, sóval és borssal.",
+        "A báránycomb bőre és húsa között óvatosan alakíts ki zsebet. Töltsd meg a töltelékkel, majd konyhai zsineggel rögzítsd a nyílást.",
+        "Sózd meg kívülről is, tedd tepsibe, és 170 °C-on süsd 1,5–2 órán át, időnként a szaftjával locsolva. A sütés után pihentesd 10–15 percig."
+      ],
+      "region": "Erdély – román konyha",
+      "origin": "Erdély",
+      "source_url": "https://llll.ro/zotti-hodos/pofta-buna-i/",
+      "source_title": "Zotti Hodoș: Poftă Bună! (1902)",
+      "source_credit": "196. recept: Miel umplut și fript",
+      "source_note": "A töltelék alapja a tejben áztatott kenyér, a bárány belsősége, hagyma, petrezselyem és tojás. A mennyiségek és a sütési eljárás mai konyhára adaptáltak.",
+      "source_license": "Az eredeti mű az EU-ban közkincs; a szerző 1946-ban hunyt el. EU-s védelmi idő: élet + 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Régi moldvai pépes csirkeleves",
+      "original_name": "Supă pisată",
+      "t": "leves",
+      "c": "csirke",
+      "a": "Glutén",
+      "i": [
+        "1 kisebb csirke, feldarabolva",
+        "100 g fehér kenyér",
+        "1,5 l jó minőségű csirkealaplé",
+        "1 kisebb csokor fejes saláta",
+        "150 g csirkezúza, puhára főzve",
+        "só"
+      ],
+      "m": [
+        "A csirkedarabokat sütőben vagy serpenyőben pirítsd aranyszínűre. A kenyeret külön pirítsd meg.",
+        "A sült csirkét és a kenyeret aprítógépben vagy mozsárban dolgozd durva péppé.",
+        "Tedd a pépet egy fazékba, öntsd fel az alaplével, és kis lángon főzd 45–60 percig.",
+        "Szűrd át; ha túl sűrű, hígítsd további alaplével. Sózd ízlés szerint.",
+        "Add hozzá a csíkokra vágott salátát és a felaprított, puhára főtt csirkezúzát. Röviden forrald össze, pirított kenyérrel tálald."
+      ],
+      "region": "Moldva – román konyha",
+      "origin": "Iași, Moldva",
+      "source_url": "https://llll.ro/200-retete-cercate/",
+      "source_title": "Mihail Kogălniceanu és Costache Negruzzi: 200 rețete cercate de bucate (1842)",
+      "source_credit": "1. recept: Supă pisată",
+      "source_note": "A történeti leírás pirított csirkét és kenyeret pépesít, alaplében főz, majd salátával és főtt zúzával fejez be. A mennyiségek mai adagokra szerkesztett becslések.",
+      "source_license": "Az 1842-es eredeti mű közkincs; a közös szerzőségű mű védelmi ideje az utolsóként elhunyt szerző halálától számított 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    },
+    {
+      "n": "Moldvai régi gombás zöldségleves",
+      "original_name": "Supă franțuzască",
+      "t": "leves",
+      "c": "vega",
+      "a": "Glutén",
+      "i": [
+        "250 g fejes káposzta",
+        "1 db karalábé",
+        "2 db sárgarépa",
+        "2 db burgonya",
+        "200 g csiperkegomba",
+        "2 ek vaj vagy zsír",
+        "1,5 l zöldség- vagy húsalaplé",
+        "1 csipet őrölt szerecsendió",
+        "só, bors",
+        "4 szelet pirított kenyér"
+      ],
+      "m": [
+        "A káposztát, a karalábét, a répát és a burgonyát vágd vékony csíkokra. A gombát szeleteld fel.",
+        "A vajat vagy zsírt melegítsd fel egy lábasban. Add hozzá a zöldségeket és a gombát, majd közepes lángon, gyakran keverve pirítsd 10–12 percig.",
+        "Fűszerezd sóval, borssal és egy kevés szerecsendióval.",
+        "Öntsd fel az alaplével, és főzd addig, amíg minden zöldség megpuhul, körülbelül 20–25 percig.",
+        "A pirított kenyérszeletekre merd a forró levest."
+      ],
+      "region": "Moldva – román konyha",
+      "origin": "Iași, Moldva",
+      "source_url": "https://llll.ro/200-retete-cercate/",
+      "source_title": "Mihail Kogălniceanu és Costache Negruzzi: 200 rețete cercate de bucate (1842)",
+      "source_credit": "5. recept: Supă franțuzască",
+      "source_note": "A történeti recept káposztát, karalábét, répát, burgonyát és gombát pirít, szerecsendióval ízesít, majd alaplében főz. A mennyiségek mai adagokra szerkesztett becslések.",
+      "source_license": "Az 1842-es eredeti mű közkincs; a közös szerzőségű mű védelmi ideje az utolsóként elhunyt szerző halálától számított 70 év.",
+      "translation_status": "Szerkesztett magyar adaptáció, nem szó szerinti fordítás."
+    }
+  ]
+}
