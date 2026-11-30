@@ -130,6 +130,16 @@ def clean(t):
     t = re.sub(r"<br\s*/?>", " ", t, flags=re.I)
     t = re.sub(r"<[^>]+>", "", t)
     t = re.sub(r"'{2,}", "", t)
+    # Remove MediaWiki table layout syntax that can leak out of escaped recipe tables.
+    # Keep the recipe text in the cells; discard only row, cell-attribute, and closing markers.
+    t = re.sub(r"(?m)^\s*\|-\s*", "", t)
+    t = re.sub(
+        r"(?m)^\s*\|\s*(?:valign|style|width|class|colspan|rowspan|cellpadding|cellspacing|border)\s*=.*?\|\s*$",
+        "",
+        t,
+        flags=re.I,
+    )
+    t = re.sub(r"\s*\|\}\s*$", "", t)
     t = t.replace("&nbsp;", " ").replace("&amp;", "&").replace("|", "/").replace("<", "&lt;").replace(">", "&gt;")
     return re.sub(r"\s+", " ", t).strip()
 
@@ -563,8 +573,21 @@ def selftest():
           "'''Elkészítés:''' A hagymát megdinszteljük, hozzáadjuk a többit és puhára főzzük.\n"
           "== Rántott hal ==\n=== Hozzávalók ===\n* 4 szelet ponty\n* 1 db tojás\n* morzsa\n"
           "=== Elkészítés ===\n# A halat panírozzuk.\n# Olajban kisütjük.\n[[Fájl:x.jpg|thumb|Kép [[link]]]]")
+    p3 = (
+        "'''Hozzávalók:'''\\n* 2 db csirkecomb\\n* 1 fej vöröshagyma\\n"
+        "|-\\n| valign=\"top\" style=\"width:520px; border:solid 1px #8E8EFF;\" |\\n"
+        "'''Elkészítés:'''\\n: Sózd meg a combokat, majd tedd tepsibe.\\n"
+        ": 180 °C-on süsd készre, amíg átsül. |}"
+    )
     a = parse_page("Szakácskönyv/Desszertek/Palacsinta", p1)
     b = parse_page("Szakácskönyv/Vegyes/Lecsók", p2)
+    c = parse_page("Szakácskönyv/Főételek/Sült csirke", p3)
+    assert len(c) == 1 and c[0]["i"] == ["2 db csirkecomb", "1 fej vöröshagyma"], c
+    assert c[0]["m"] == [
+        "Sózd meg a combokat, majd tedd tepsibe.",
+        "180 °C-on süsd készre, amíg átsül.",
+    ], c
+    assert not any("valign" in x or "/}" in x for x in c[0]["i"] + c[0]["m"]), c
     assert len(a) == 1 and a[0]["n"] == "Palacsinta" and len(a[0]["i"]) == 3, a
     assert analyze(a[0]) == ("des", "vega", ["Glutén", "Tojás", "Tej"]), analyze(a[0])
     assert a[0]["f"] == "Valaki, 1900"
