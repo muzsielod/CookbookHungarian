@@ -88,17 +88,17 @@ function loadFavorites(){try{const v=JSON.parse(localStorage.getItem(FAVORITES_K
 let favorites=loadFavorites();
 /* n név, t típus, c kategória, a allergének (,), i hozzávalók (|), m lépések (|), k kép (data URI, opcionális) */
 let R=[];
-const DB_NAME="szakacskonyv-db", DB_VERSION=1, STORE_NAME="recipes";
+const DB_NAME="szakacskonyv-db", DB_VERSION=1, STORE_NAME="recipes", DB_DATA_VERSION="/*DATA_VERSION*/";
 function openRecipeDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function loadRecipes(){
   const db=await openRecipeDB();
   try{
-    const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readonly"),req=tx.objectStore(STORE_NAME).get("all");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+    const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readonly"),req=tx.objectStore(STORE_NAME).get("all:"+DB_DATA_VERSION);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
     if(Array.isArray(saved)&&saved.length)return saved;
     const response=await fetch("/app-recipes.json");
     if(!response.ok)throw new Error("Recipe download failed: "+response.status);
     const data=await response.json();if(!Array.isArray(data)||!data.length)throw new Error("Invalid recipe database");
-    await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).put(data,"all");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+    await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).put(data,"all:"+DB_DATA_VERSION);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
     return data;
   }finally{db.close()}
 }
