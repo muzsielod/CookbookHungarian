@@ -574,9 +574,9 @@ def selftest():
           "== Rántott hal ==\n=== Hozzávalók ===\n* 4 szelet ponty\n* 1 db tojás\n* morzsa\n"
           "=== Elkészítés ===\n# A halat panírozzuk.\n# Olajban kisütjük.\n[[Fájl:x.jpg|thumb|Kép [[link]]]]")
     p3 = (
-        "'''Hozzávalók:'''\\n* 2 db csirkecomb\\n* 1 fej vöröshagyma\\n"
-        "|-\\n| valign=\"top\" style=\"width:520px; border:solid 1px #8E8EFF;\" |\\n"
-        "'''Elkészítés:'''\\n: Sózd meg a combokat, majd tedd tepsibe.\\n"
+        "'''Hozzávalók:'''\n* 2 db csirkecomb\n* 1 fej vöröshagyma\n"
+        "|-\n| valign=\"top\" style=\"width:520px; border:solid 1px #8E8EFF;\" |\n"
+        "'''Elkészítés:'''\n: Sózd meg a combokat, majd tedd tepsibe.\n"
         ": 180 °C-on süsd készre, amíg átsül. |}"
     )
     a = parse_page("Szakácskönyv/Desszertek/Palacsinta", p1)
