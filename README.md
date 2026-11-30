@@ -19,9 +19,9 @@ The artifact is a static website; it does not need a server to run locally.
 The build combines two collections:
 
 - The Hungarian Wikibooks cookbook (`hu.wikibooks.org`), downloaded during each build. These recipes are marked CC BY-SA 4.0 and link back to the original page and author history.
-- Curated Hungarian adaptations of historical Romanian and Transylvanian recipes, stored in `data/romanian_transylvanian_hu.json`. Each entry keeps its original Romanian title, region, source link, historical recipe number, translation note and source-status note.
+- Curated Hungarian adaptations of Romanian and Transylvanian recipes, stored in `data/romanian_transylvanian_hu.json`. Each entry keeps its original Romanian title, region, source link, attribution, licence and translation note.
 
-The initial regional collection is based on Zotti Hodoș's *Poftă Bună!* (Caransebeș, 1902) and the 1842 edition of *200 rețete cercate de bucate* by Mihail Kogălniceanu and Costache Negruzzi. The Hungarian texts are edited adaptations, not literal transcriptions. Where the historic source does not give modern quantities, the amounts are estimates for current home cooking; this is recorded on the recipe itself.
+The historical recipes are based on Zotti Hodoș's *Poftă Bună!* (Caransebeș, 1902) and the 1842 edition of *200 rețete cercate de bucate* by Mihail Kogălniceanu and Costache Negruzzi. The collection also includes modern user-contributed Dicesia recipes such as Cluj-style sarmale and Bucharest mici, adapted from pages published under CC BY-SA 4.0. The Hungarian texts are edited adaptations, not literal transcriptions. Where the historical source does not give modern quantities, the amounts are estimates for current home cooking; this is recorded on the recipe itself. CC BY-SA material and its adaptations must retain the licence and attribution shown on each recipe.
 
 To add a regional recipe, add an entry to `data/romanian_transylvanian_hu.json`. Keep the original title and source attribution, and provide `region`, `source_url`, `source_title`, ingredient and preparation arrays. The builder validates this file before creating the app.
 
