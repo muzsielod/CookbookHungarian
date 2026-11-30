@@ -133,8 +133,9 @@ def clean(t):
     # Remove MediaWiki table layout syntax that can leak out of escaped recipe tables.
     # Keep the recipe text in the cells; discard only row, cell-attribute, and closing markers.
     t = re.sub(r"(?m)^\s*\|-\s*", "", t)
+    # Cell attributes may appear either alone or appended to the preceding text.
     t = re.sub(
-        r"(?m)^\s*\|\s*(?:valign|style|width|class|colspan|rowspan|cellpadding|cellspacing|border)\s*=.*?\|\s*$",
+        r"\|\s*(?:valign|style|width|class|colspan|rowspan|cellpadding|cellspacing|border)\s*=.*?\|",
         "",
         t,
         flags=re.I,
@@ -574,7 +575,7 @@ def selftest():
           "== Rántott hal ==\n=== Hozzávalók ===\n* 4 szelet ponty\n* 1 db tojás\n* morzsa\n"
           "=== Elkészítés ===\n# A halat panírozzuk.\n# Olajban kisütjük.\n[[Fájl:x.jpg|thumb|Kép [[link]]]]")
     p3 = (
-        "'''Hozzávalók:'''\n* 2 db csirkecomb\n* 1 fej vöröshagyma\n"
+        "'''Hozzávalók:'''\n* 2 db csirkecomb\n* 1 fej vöröshagyma | valign="top" style="width:520px; border:solid 1px #8E8EFF;" |\n"
         "|-\n| valign=\"top\" style=\"width:520px; border:solid 1px #8E8EFF;\" |\n"
         "'''Elkészítés:'''\n: Sózd meg a combokat, majd tedd tepsibe.\n"
         ": 180 °C-on süsd készre, amíg átsül. |}"
