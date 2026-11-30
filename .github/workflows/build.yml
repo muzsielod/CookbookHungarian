@@ -1,10 +1,12 @@
-# Put this file at .github/workflows/build.yml in your repository.
 name: Build Szakács könyv
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
-    - cron: "17 4 1 * *"   # refresh the recipes once a month
+    - cron: "17 4 1 * *"
 
 permissions:
   contents: read
@@ -20,21 +22,57 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download the recipes and build the site
+
+      - name: Run parser self-tests
+        run: python build.py --selftest
+
+      - name: Download recipes and build the cookbook
         run: python build.py
-      - name: Keep the report and the data
+
+      - name: Validate generated cookbook files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          output = Path("dist")
+          required = ("index.html", "recipes.json", "report.txt")
+          missing = [name for name in required if not (output / name).is_file()]
+          if missing:
+              raise SystemExit(f"Missing generated files: {', '.join(missing)}")
+
+          html = (output / "index.html").read_text(encoding="utf-8")
+          if not html.strip() or "<html" not in html.lower():
+              raise SystemExit("dist/index.html is empty or does not look like HTML")
+
+          data = json.loads((output / "recipes.json").read_text(encoding="utf-8"))
+          recipes = data.get("receptek") if isinstance(data, dict) else None
+          if not isinstance(recipes, list) or not recipes:
+              raise SystemExit("dist/recipes.json does not contain a non-empty 'receptek' list")
+
+          print(f"Validated {len(recipes)} recipes and all required output files.")
+          PY
+
+      - name: Keep build report and source sample
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: szakacskonyv-build
           path: dist
           if-no-files-found: ignore
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
@@ -46,4 +84,5 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
+        name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
