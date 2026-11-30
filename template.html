@@ -87,7 +87,25 @@ FAVORITES_KEY="szakacskonyv-favorites-v1";
 function loadFavorites(){try{const v=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");return new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"):[])}catch(_){return new Set()}}
 let favorites=loadFavorites();
 /* n név, t típus, c kategória, a allergének (,), i hozzávalók (|), m lépések (|), k kép (data URI, opcionális) */
-const R=[
+let R=[];
+const DB_NAME="szakacskonyv-db", DB_VERSION=1, STORE_NAME="recipes";
+function openRecipeDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function loadRecipes(){
+  const db=await openRecipeDB();
+  try{
+    const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readonly"),req=tx.objectStore(STORE_NAME).get("all");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+    if(Array.isArray(saved)&&saved.length)return saved;
+    const response=await fetch("/app-recipes.json");
+    if(!response.ok)throw new Error("Recipe download failed: "+response.status);
+    const data=await response.json();if(!Array.isArray(data)||!data.length)throw new Error("Invalid recipe database");
+    await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).put(data,"all");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+    return data;
+  }finally{db.close()}
+}
+async function startApp(){
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+R=await loadRecipes();
+
 {n:"Körözött",t:"elo",c:"vega",a:"Tej",i:"250 g tehéntúró|100 g vaj|1 db kisebb vöröshagyma|2 ek tejföl|1 ek pirospaprika|1 kk őrölt kömény|só",m:"A vajat hagyd szobahőmérsékleten megpuhulni.|A túrót törd össze villával, keverd a vajhoz és a tejfölhöz.|Add hozzá a lereszelt hagymát, a paprikát, a köményt és a sót.|Hűtőben pihentesd 1 órát, majd kenyérrel és zöldségekkel tálald."},
 {n:"Rántott gombafej",t:"elo",c:"vega",a:"Glutén,Tojás",i:"500 g nagy csiperkegomba|100 g finomliszt|2 db tojás|120 g zsemlemorzsa|sütőolaj|1 db citrom|só",m:"A gombafejeket tisztítsd meg, enyhén sózd meg.|Forgasd meg lisztben, felvert tojásban, majd zsemlemorzsában.|Bő, forró olajban süsd aranybarnára mindkét oldalukat.|Papírtörlőn csepegtesd le, citrommal tálald."},
 {n:"Tonhalkrém",t:"elo",c:"hal",a:"Hal,Tej",i:"2 db tonhalkonzerv (kb. 300 g)|80 g vaj|2 ek tejföl|1 db kisebb lilahagyma|1 db citrom leve|só, bors",m:"A tonhalat csepegtesd le, villával törd péppé.|Keverd össze a puha vajjal és a tejföllel.|Add hozzá az apróra vágott hagymát és a citromlevet, sózd, borsozd.|Hűtsd le, pirítóssal vagy friss zöldséggel kínáld."},
@@ -100,7 +118,7 @@ const R=[
 {n:"Somlói galuska",t:"des",c:"vega",a:"Glutén,Tojás,Tej,Diófélék",i:"Piskótához: 4 db tojás|100 g cukor|100 g finomliszt|Krémhez: 4 dl tej|3 db tojássárgája|60 g cukor|2 ek kukoricakeményítő|Továbbá: 50 g darált dió|50 g étcsokoládé|2 ek kakaópor|2 dl habtejszín",m:"A tojásokat és a cukrot habosra verd, forgasd bele a lisztet, és 180 fokon süsd 20 percig.|A tejet, a sárgákat, a cukrot és a keményítőt főzd sűrű krémmé, hűtsd ki.|A kihűlt piskótát kockázd fel, rétegezd a krémmel és a dióval.|Öntsd rá az olvasztott csokoládét, szórd meg kakaóval, és habtejszínnel tálald."},
 {n:"Palacsinta",t:"des",c:"vega",a:"Glutén,Tej,Tojás",i:"250 g finomliszt|2 db tojás|4 dl tej|1 dl szódavíz|2 ek olaj|1 csipet só|baracklekvár a töltéshez",m:"Keverd csomómentesre a lisztet, a tojást, a tejet, a szódavizet és a sót.|Pihentesd 20 percig, majd add hozzá az olajat.|Forró, kevés olajjal kikent serpenyőben süsd aranysárgára mindkét oldalukat.|Töltsd meg lekvárral, hajtsd össze, és tálald."},
 {n:"Gesztenyepüré",t:"des",c:"vega",a:"Tej",i:"500 g főtt, hámozott gesztenye|100 g porcukor|2 dl tej|2 ek rum (elhagyható)|2 dl habtejszín",m:"A gesztenyét főzd puhára a tejjel és a porcukorral, majd turmixold simára.|Hűtsd ki, ízesítsd rummal.|Krumplinyomón nyomd át egy tányérra, a tetejére halmozz habtejszínt."},
-/*END*/];
+*/
 const nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),
 G=r=>!r.a.includes("Glutén"),
 pl=r=>`<span class=p>${r.k?`<img src="${r.k}" alt="">`:E[r.c]}</span>`,
@@ -134,6 +152,9 @@ function generateMenu(){const previous=new Set(menuIds.filter(id=>id!==null));me
 renderMenu();
 $("fv").onchange=()=>go();
 $("mn").oninput=()=>go();go();
+
+}
+startApp().catch(error=>{console.error(error);document.getElementById("out").innerHTML="<p class='mu'>A receptadatbázis nem tölthető be. Ha ez az első indítás, csatlakozz az internethez, majd próbáld újra.</p>";});
 </script>
 </body>
 </html>
