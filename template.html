@@ -31,7 +31,16 @@ label{display:inline-block;margin:5px 16px 5px 0}
 details{margin:6px 0}summary{cursor:pointer;padding:4px 0}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #out{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:32px}
-.r{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.r{display:flex;align-items:center;gap:8px;width:100%;border-bottom:1px solid var(--ln)}
+.open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.open>span:not(.p){min-width:0;overflow-wrap:anywhere}
+.fav{flex:none;min-width:42px;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--in);color:var(--ac);font:inherit;font-size:1.35rem;line-height:1.2;cursor:pointer}
+.fav[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--in))}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.menu-head h2{margin:.5em 0 0}
+.new-menu{margin:.5em 0 0;padding:7px 12px;border:1px solid var(--ch);border-radius:6px;background:transparent;color:var(--ch);font:inherit;font-weight:650;cursor:pointer}
+.detail-actions{display:flex;justify-content:flex-end;margin:8px 0 14px}
+.detail-actions .fav{font-size:1rem}
 .p{flex:none;width:56px;height:56px;border-radius:50%;border:3px double var(--rim);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
 .p img{width:100%;height:100%;object-fit:cover}
 .r b{display:block;font-size:1.15rem;line-height:1.2}
@@ -50,7 +59,7 @@ a{color:var(--rim)}.gh{list-style:none;font-weight:700;margin-top:.8em}.more{gri
 <body>
 <main id="mn">
 <h1>Szakács könyv</h1>
-<section class="bo"><h2>Napi menü</h2><small id="dt"></small><div id="dl"></div></section>
+<section class="bo"><div class="menu-head"><h2>Napi menü</h2><button class="new-menu" type="button" onclick="generateMenu()">Új menü ↻</button></div><small id="dt"></small><div id="dl"></div></section>
 <h2>Receptek</h2>
 <div class="f">
 <input id="q" type="search" placeholder="Keresés…" aria-label="Keresés">
@@ -58,6 +67,7 @@ a{color:var(--rim)}.gh{list-style:none;font-weight:700;margin-top:.8em}.more{gri
 <select id="ft" aria-label="Típus"></select>
 <select id="fc" aria-label="Kategória"></select>
 <select id="fr" aria-label="Tájegység"></select>
+<select id="fv" aria-label="Kedvencek szűrése"><option value="">Minden recept</option><option value="yes">Csak a kedvencek</option></select>
 <select id="so" aria-label="Rendezés"><option value="n">Név A–Z<option value="z">Név Z–A<option value="t">Típus szerint<option value="i">Hozzávalók száma<option value="l">Allergének száma</select>
 </div>
 <label class="gl"><input type="checkbox" id="gf">Csak gluténmentes</label>
@@ -73,6 +83,9 @@ T={elo:"Előétel",leves:"Leves",fo:"Főétel",des:"Desszert",egyeb:"Egyéb"},
 C={hal:"Hal",csirke:"Csirke",szarnyas:"Szárnyas",sertes:"Sertés",marha:"Marha",borju:"Borjú",vad:"Vad és bárány",vega:"Vegetáriánus",egyeb:"Egyéb"},
 E={hal:"🐟",csirke:"🍗",szarnyas:"🦆",sertes:"🥓",marha:"🥩",borju:"🐄",vad:"🦌",vega:"🥕",egyeb:"🍽️"},
 AL="Glutén,Rákfélék,Tojás,Hal,Földimogyoró,Szója,Tej,Diófélék,Zeller,Mustár,Szezámmag,Szulfitok,Csillagfürt,Puhatestűek".split(","),
+FAVORITES_KEY="szakacskonyv-favorites-v1";
+function loadFavorites(){try{const v=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");return new Set(Array.isArray(v)?v.filter(x=>typeof x==="string"):[])}catch(_){return new Set()}}
+let favorites=loadFavorites();
 /* n név, t típus, c kategória, a allergének (,), i hozzávalók (|), m lépések (|), k kép (data URI, opcionális) */
 R=[
 {n:"Körözött",t:"elo",c:"vega",a:"Tej",i:"250 g tehéntúró|100 g vaj|1 db kisebb vöröshagyma|2 ek tejföl|1 ek pirospaprika|1 kk őrölt kömény|só",m:"A vajat hagyd szobahőmérsékleten megpuhulni.|A túrót törd össze villával, keverd a vajhoz és a tejfölhöz.|Add hozzá a lereszelt hagymát, a paprikát, a köményt és a sót.|Hűtőben pihentesd 1 órát, majd kenyérrel és zöldségekkel tálald."},
@@ -93,26 +106,33 @@ G=r=>!r.a.includes("Glutén"),
 pl=r=>`<span class=p>${r.k?`<img src="${r.k}" alt="">`:E[r.c]}</span>`,
 sub=r=>T[r.t]+", "+C[r.c].toLowerCase()+(r.region?", "+r.region:""),
 op=o=>Object.entries(o).map(([k,v])=>`<option value=${k}>${v}</option>`).join("");
-R.forEach((r,x)=>{r.id=x;r.a=r.a?r.a.split(","):[];r.i=r.i.split("|");r.m=r.m.split("|");r.s={n:nz(r.n),i:nz(r.i.join(" ")),a:nz(r.a.join(" ")),region:nz((r.region||"")+" "+(r.origin||"")+" "+(r.original_name||""))}});
+R.forEach((r,x)=>{r.id=x;r.key=nz(r.n)+"|"+r.t+"|"+r.c+"|"+(r.region||"");r.a=r.a?r.a.split(","):[];r.i=r.i.split("|");r.m=r.m.split("|");r.s={n:nz(r.n),i:nz(r.i.join(" ")),a:nz(r.a.join(" ")),region:nz((r.region||"")+" "+(r.origin||"")+" "+(r.original_name||""))}});
 $("ft").innerHTML='<option value="">Minden típus</option>'+op(T);
 $("fc").innerHTML='<option value="">Minden kategória</option>'+op(C);
 $("al").innerHTML=AL.map(a=>`<label><input type=checkbox value=${a}>${a}</label>`).join("");
 const regions=[...new Set(R.map(r=>r.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"hu"));
 $("fr").innerHTML='<option value="">Minden tájegység</option>'+regions.map(r=>`<option value="${r}">${r}</option>`).join("");
-const cd=r=>`<button class=r onclick="sh(${r.id})">${pl(r)}<span><b>${r.n}</b><small>${sub(r)}</small></span>${G(r)?"<span class=gf>gluténmentes</span>":""}</button>`;
-function sh(x){const r=R[x],u=r.u?r.u.replace(/ /g,"_"):"",W="https://hu.wikibooks.org/";$("dg").innerHTML=`<button class=x aria-label="Bezárás" onclick="$('dg').close()">✕</button><div class=hd>${pl(r)}<h2>${r.n}</h2><small>${sub(r)}</small>${G(r)?" <span class=gf>gluténmentes</span>":""}</div><h3>Hozzávalók</h3><ul>${r.i.map(v=>`<li${v.endsWith(":")?" class=gh":""}>${v}</li>`).join("")}</ul><h3>Allergének</h3><p>${r.a.join(", ")||"Nincs jelölt allergén."}${u?"<br><small>Automatikus jelölés a hozzávalók alapján, ellenőrizd a címkéket.</small>":""}</p><h3>Elkészítés</h3><ol>${r.m.map(v=>`<li>${v}</li>`).join("")}</ol>${r.z?`<h3>Megjegyzés</h3><p>${r.z.split("|").join(" ")}</p>`:""}<p><small>${r.source_url?`Történeti forrás: <a href="${r.source_url}" target=_blank rel=noopener>${r.source_title||r.original_name||"Eredeti szakácskönyv"}</a>. ${r.source_credit||""}<br>${r.source_note||""}<br>${r.translation_status||""}<br>${r.source_license_url?`Licenc: <a href="${r.source_license_url}" target=_blank rel=noopener>${r.source_license||"CC BY-SA 4.0"}</a>`:(r.source_license||"")}`:u?`Forrás: <a href="${W}wiki/${encodeURI(u)}" target=_blank rel=noopener>Wikikönyvek, ${r.u}</a> (<a href="${W}w/index.php?title=${encodeURIComponent(u)}&amp;action=history" target=_blank rel=noopener>szerzők</a>), CC BY-SA 4.0 licenc.${r.f?" Eredeti forrás: "+r.f+".":""}`:"Saját szerkesztésű recept, hagyományos módszer alapján."}</small></p>`;$("dg").showModal()}
+const isFavorite=r=>favorites.has(r.key),
+cd=r=>`<div class=r><button class=open type=button onclick="sh(${r.id})">${pl(r)}<span><b>${r.n}</b><small>${sub(r)}</small></span>${G(r)?"<span class=gf>gluténmentes</span>":""}</button><button class=fav type=button aria-label="${isFavorite(r)?"Eltávolítás a kedvencekből":"Hozzáadás a kedvencekhez"}" aria-pressed="${isFavorite(r)}" onclick="toggleFavorite(${r.id})">${isFavorite(r)?"★":"☆"}</button></div>`;
+function toggleFavorite(id,refreshDialog=false){const r=R[id];if(!r)return;if(favorites.has(r.key))favorites.delete(r.key);else favorites.add(r.key);try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favorites]))}catch(_){}if(refreshDialog&&$("dg").open){$("dg").close();sh(id)}else go()}
+function sh(x){const r=R[x],u=r.u?r.u.replace(/ /g,"_"):"",W="https://hu.wikibooks.org/";$("dg").innerHTML=`<button class=x aria-label="Bezárás" onclick="$('dg').close()">✕</button><div class=hd>${pl(r)}<h2>${r.n}</h2><small>${sub(r)}</small>${G(r)?" <span class=gf>gluténmentes</span>":""}</div><div class="detail-actions"><button class="fav" type="button" aria-pressed="${isFavorite(r)}" onclick="toggleFavorite(${x},true)">${isFavorite(r)?"★ Kedvenc":"☆ Hozzáadás a kedvencekhez"}</button></div><h3>Hozzávalók</h3><ul>${r.i.map(v=>`<li${v.endsWith(":")?" class=gh":""}>${v}</li>`).join("")}</ul><h3>Allergének</h3><p>${r.a.join(", ")||"Nincs jelölt allergén."}${u?"<br><small>Automatikus jelölés a hozzávalók alapján, ellenőrizd a címkéket.</small>":""}</p><h3>Elkészítés</h3><ol>${r.m.map(v=>`<li>${v}</li>`).join("")}</ol>${r.z?`<h3>Megjegyzés</h3><p>${r.z.split("|").join(" ")}</p>`:""}<p><small>${r.source_url?`Történeti forrás: <a href="${r.source_url}" target=_blank rel=noopener>${r.source_title||r.original_name||"Eredeti szakácskönyv"}</a>. ${r.source_credit||""}<br>${r.source_note||""}<br>${r.translation_status||""}<br>${r.source_license_url?`Licenc: <a href="${r.source_license_url}" target=_blank rel=noopener>${r.source_license||"CC BY-SA 4.0"}</a>`:(r.source_license||"")}`:u?`Forrás: <a href="${W}wiki/${encodeURI(u)}" target=_blank rel=noopener>Wikikönyvek, ${r.u}</a> (<a href="${W}w/index.php?title=${encodeURIComponent(u)}&amp;action=history" target=_blank rel=noopener>szerzők</a>), CC BY-SA 4.0 licenc.${r.f?" Eredeti forrás: "+r.f+".":""}`:"Saját szerkesztésű recept, hagyományos módszer alapján."}</small></p>`;$("dg").showModal()}
 let shown=60;
 function go(keep){if(!keep)shown=60;
-const q=nz($("q").value.trim()),m=$("qm").value,t=$("ft").value,c=$("fc").value,region=$("fr").value,k=$("so").value,g=$("gf").checked,
+const q=nz($("q").value.trim()),m=$("qm").value,t=$("ft").value,c=$("fc").value,region=$("fr").value,favOnly=$("fv").value,k=$("so").value,g=$("gf").checked,
 x=[...document.querySelectorAll("#al input:checked")].map(i=>i.value),
 nm=(a,b)=>a.n.localeCompare(b.n,"hu"),ty=Object.keys(T),
-L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!region||r.region==region)&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:m=="r"?r.s.region:r.s.n+" "+r.s.i+" "+r.s.a+" "+r.s.region).includes(q)));
+L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!region||r.region==region)&&(!favOnly||favorites.has(r.key))&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:m=="r"?r.s.region:r.s.n+" "+r.s.i+" "+r.s.a+" "+r.s.region).includes(q)));
 L.sort((a,b)=>k=="z"?nm(b,a):k=="t"?ty.indexOf(a.t)-ty.indexOf(b.t)||nm(a,b):k=="i"?a.i.length-b.i.length||nm(a,b):k=="l"?a.a.length-b.a.length||nm(a,b):nm(a,b));
 $("cn").textContent=L.length+" recept";
 $("out").innerHTML=L.slice(0,shown).map(r=>cd(r)).join("")+(L.length>shown?`<button class=more onclick="shown+=60;go(1)">További receptek (${L.length-shown})</button>`:"")||"<p class=mu>Nincs találat. Próbálj kevesebb szűrőt használni.</p>"}
-const D=new Date(),sd=Math.floor((D-D.getTimezoneOffset()*6e4)/864e5);
+const D=new Date(),sd=Math.floor((D-D.getTimezoneOffset()*6e4)/864e5),menuTypes=["elo","leves","fo","des"];
 $("dt").textContent=D.toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric"});
-$("dl").innerHTML=["elo","leves","fo","des"].map((t,j)=>{const L=R.filter(r=>r.t==t);if(!L.length)return"";const r=L[(sd*1009+j*5)%L.length];return`<button class=m onclick="sh(${r.id})"><i>${T[t]}</i><span class=l></span><b>${r.n}</b></button>`}).join("");
+function makeMenu(previous=new Set(),randomize=false){const used=new Set();return menuTypes.map((t,j)=>{const all=R.filter(r=>r.t===t);if(!all.length)return null;let choices=all.filter(r=>!used.has(r.id)&&(!randomize||!previous.has(r.id)));if(!choices.length)choices=all.filter(r=>!used.has(r.id));if(!choices.length)choices=all;const index=randomize?Math.floor(Math.random()*choices.length):((sd*1009+j*5)%choices.length);const r=choices[index];used.add(r.id);return r.id})}
+let menuIds=makeMenu();
+function renderMenu(){$("dl").innerHTML=menuIds.filter(id=>id!==null).map(id=>{const r=R[id];return`<button class=m onclick="sh(${r.id})"><i>${T[r.t]}</i><span class=l></span><b>${r.n}</b></button>`}).join("")}
+function generateMenu(){const previous=new Set(menuIds.filter(id=>id!==null));menuIds=makeMenu(previous,true);renderMenu()}
+renderMenu();
+$("fv").onchange=()=>go();
 $("mn").oninput=()=>go();go();
 </script>
 </body>
