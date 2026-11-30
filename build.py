@@ -483,7 +483,7 @@ def write_pwa_assets():
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    service_worker = r'''const CACHE_NAME = "szakacs-konyv-v2";
+    service_worker = r'''const CACHE_NAME = "szakacs-konyv-v3";
 const APP_FILES = ["/", "/manifest.webmanifest", "/app-recipes.json", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", event => {
