@@ -27,9 +27,17 @@ To add a regional recipe, add an entry to `data/romanian_transylvanian_hu.json`.
 
 ## Publishing a public website
 
-The workflow currently builds and uploads the static site as an artifact; it does not deploy GitHub Pages.
+**Recommended: Cloudflare Pages.** It supports private GitHub repositories and has Python in its build image, so it can build and publish this site without relying on GitHub Actions runners.
 
-To publish with GitHub Pages, Pages must be enabled in repository Settings and the repository owner needs a GitHub plan that supports Pages for the repository's visibility. A public Pages website is visible to anyone, even when the source repository itself is private. Do not make this repository public unless you are comfortable publishing its source code.
+1. In Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**.
+2. Authorize the Cloudflare GitHub App for this repository only, then select `muzsielod/CookbookHungarian` and branch `main`.
+3. Set the build command to `python build.py` and the build output directory to `dist`.
+4. The repository's `.python-version` pins Python 3.12.16. Leave the root directory at `/`.
+5. Start the first deployment. Later pushes to `main` will build and publish automatically.
+
+Cloudflare's Git integration supports private repositories, and its Pages build image supports Python. The site itself is public at its `*.pages.dev` address unless you add an access-control layer. Do not authorize the Cloudflare GitHub App for all repositories if it only needs this one.
+
+GitHub Pages is another option, but GitHub Free supports it only for public repositories; private-repository Pages requires a supported paid plan. GitHub Pages sites are public by default. Keep the source repository private unless you are comfortable making its source code public.
 
 ## Important recipe notes
 
