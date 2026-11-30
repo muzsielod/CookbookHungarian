@@ -8,7 +8,7 @@ Downloads the recipes of the Hungarian Wikibooks cookbook (hu.wikibooks.org, pag
   python build.py --from-file F   re-parse pages saved as JSON [[title, text], ...]
   python build.py --selftest      run the parser self-test only
 """
-import json, pathlib, random, re, sys, time, unicodedata, urllib.parse, urllib.request
+import json, pathlib, random, re, struct, sys, time, unicodedata, urllib.parse, urllib.request, zlib
 from collections import Counter
 
 API = "https://hu.wikibooks.org/w/api.php"
@@ -377,6 +377,178 @@ def load_regional_recipes():
 
     return out
 
+
+
+def write_pwa_icon(path, size):
+    """Write a small cookbook icon as PNG using only the Python standard library."""
+    scale = 512 / size
+    rows = bytearray()
+
+    def circle(x, y, cx, cy, radius):
+        dx, dy = x - cx, y - cy
+        return dx * dx + dy * dy <= radius * radius
+
+    def ellipse(x, y, cx, cy, rx, ry):
+        dx, dy = (x - cx) / rx, (y - cy) / ry
+        return dx * dx + dy * dy <= 1
+
+    def rect(x, y, x1, y1, x2, y2):
+        return x1 <= x <= x2 and y1 <= y <= y2
+
+    def triangle(x, y, a, b, c):
+        def sign(px, py, p1, p2):
+            return (px - p2[0]) * (p1[1] - p2[1]) - (p1[0] - p2[0]) * (py - p2[1])
+        d1, d2, d3 = sign(x, y, a, b), sign(x, y, b, c), sign(x, y, c, a)
+        return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
+
+    for py in range(size):
+        rows.append(0)  # PNG filter: None
+        y = (py + 0.5) * scale
+        for px in range(size):
+            x = (px + 0.5) * scale
+            color = (33, 48, 42)  # deep green background
+            if circle(x, y, 256, 256, 190):
+                color = (211, 176, 112)  # warm plate rim
+            if circle(x, y, 256, 256, 176):
+                color = (247, 242, 226)  # porcelain plate
+
+            # Fork at left.
+            if rect(x, y, 149, 252, 163, 365):
+                color = (45, 70, 55)
+            if rect(x, y, 132, 145, 140, 240) or rect(x, y, 145, 145, 153, 240) or rect(x, y, 158, 145, 166, 240) or rect(x, y, 171, 145, 179, 240):
+                color = (45, 70, 55)
+            if rect(x, y, 132, 225, 179, 265):
+                color = (45, 70, 55)
+
+            # Spoon at right.
+            if rect(x, y, 350, 248, 364, 365) or ellipse(x, y, 357, 188, 31, 48):
+                color = (45, 70, 55)
+
+            # Tomato and its green leaf.
+            if circle(x, y, 256, 258, 69):
+                color = (190, 55, 43)
+            if triangle(x, y, (253, 195), (229, 174), (241, 208)) or triangle(x, y, (257, 197), (278, 177), (270, 209)):
+                color = (63, 117, 68)
+            rows.extend(color)
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+
+    header = b"\x89PNG\r\n\x1a\n"
+    ihdr = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
+    png = header + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(png)
+
+
+def write_pwa_assets():
+    """Add the manifest, Android-sized icons, and a lightweight offline cache."""
+    icon_dir = OUT / "icons"
+    write_pwa_icon(icon_dir / "icon-192.png", 192)
+    write_pwa_icon(icon_dir / "icon-512.png", 512)
+
+    manifest = {
+        "id": "/",
+        "name": "Szakács könyv – magyar receptgyűjtemény",
+        "short_name": "Szakács könyv",
+        "description": "Magyar nyelvű receptgyűjtemény, erdélyi és román receptekkel.",
+        "lang": "hu",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "display_override": ["standalone", "minimal-ui"],
+        "orientation": "portrait",
+        "background_color": "#f2f4f1",
+        "theme_color": "#21302a",
+        "prefer_related_applications": False,
+        "categories": ["food", "lifestyle"],
+        "icons": [
+            {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }
+    (OUT / "manifest.webmanifest").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    service_worker = r'''const CACHE_NAME = "szakacs-konyv-v1";
+
+self.addEventListener("install", event => {
+  event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        try { await cache.put(request, response.clone()); } catch (_) {}
+      }
+      return response;
+    } catch (_) {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") {
+        const home = await cache.match("/");
+        if (home) return home;
+      }
+      return new Response("Offline – csatlakozz az internethez, majd próbáld újra.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
+  })());
+});
+'''
+    (OUT / "service-worker.js").write_text(service_worker, encoding="utf-8")
+
+    page = OUT / "index.html"
+    html = page.read_text(encoding="utf-8")
+    if 'rel="manifest"' not in html:
+        viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover>'
+        pwa_head = viewport + '''
+<meta name="theme-color" content="#21302a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">'''
+        if viewport not in html:
+            raise SystemExit("Could not find viewport tag when adding PWA metadata")
+        html = html.replace(viewport, pwa_head, 1)
+    if 'navigator.serviceWorker.register' not in html:
+        registration = '''
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js", {scope: "/"})
+      .catch(error => console.warn("Service worker registration failed", error));
+  });
+}
+</script>
+</body>'''
+        if "</body>" not in html:
+            raise SystemExit("Could not find body closing tag when registering service worker")
+        html = html.replace("</body>", registration, 1)
+    page.write_text(html, encoding="utf-8")
+
+
 def build_html(items):
     tpl = pathlib.Path("template.html").read_text(encoding="utf-8")
     data = ",".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items)
@@ -482,7 +654,8 @@ def main():
         "letoltve": time.strftime("%Y-%m-%d"),
         "receptek": [export_recipe(x) for x in items]}, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "index.html").write_text(build_html(items), encoding="utf-8")
-    print("written", OUT / "index.html")
+    write_pwa_assets()
+    print("written", OUT / "index.html" + " (PWA assets generated)")
 
 
 if __name__ == "__main__":
