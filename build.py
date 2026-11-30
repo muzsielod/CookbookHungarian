@@ -520,7 +520,7 @@ self.addEventListener("fetch", event => {
     page = OUT / "index.html"
     html = page.read_text(encoding="utf-8")
     if 'rel="manifest"' not in html:
-        viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover>'
+        viewport = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         pwa_head = viewport + '''
 <meta name="theme-color" content="#21302a">
 <meta name="mobile-web-app-capable" content="yes">
