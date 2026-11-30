@@ -142,7 +142,7 @@ nm=(a,b)=>a.n.localeCompare(b.n,"hu"),ty=Object.keys(T),
 L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!region||r.region==region)&&(!favOnly||favorites.has(r.key))&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:m=="r"?r.s.region:r.s.n+" "+r.s.i+" "+r.s.a+" "+r.s.region).includes(q)));
 L.sort((a,b)=>k=="z"?nm(b,a):k=="t"?ty.indexOf(a.t)-ty.indexOf(b.t)||nm(a,b):k=="i"?a.i.length-b.i.length||nm(a,b):k=="l"?a.a.length-b.a.length||nm(a,b):nm(a,b));
 $("cn").textContent=L.length+" recept";
-$("out").innerHTML=L.slice(0,shown).map(r=>cd(r)).join("")+(L.length>shown?`<button class=more onclick="shown+=60;go(1)">További receptek (${L.length-shown})</button>`:"")||"<p class=mu>Nincs találat. Próbálj kevesebb szűrőt használni.</p>"}
+$("out").innerHTML=L.slice(0,shown).map(r=>cd(r)).join("")+(L.length>shown?`<button class=more onclick="loadMore()">További receptek (${L.length-shown})</button>`:"")||"<p class=mu>Nincs találat. Próbálj kevesebb szűrőt használni.</p>"}
 const D=new Date(),sd=Math.floor((D-D.getTimezoneOffset()*6e4)/864e5),menuTypes=["elo","leves","fo","des"];
 $("dt").textContent=D.toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric"});
 function makeMenu(previous=new Set(),randomize=false){const used=new Set();return menuTypes.map((t,j)=>{const all=R.filter(r=>r.t===t);if(!all.length)return null;let choices=all.filter(r=>!used.has(r.id)&&(!randomize||!previous.has(r.id)));if(!choices.length)choices=all.filter(r=>!used.has(r.id));if(!choices.length)choices=all;const index=randomize?Math.floor(Math.random()*choices.length):((sd*1009+j*5)%choices.length);const r=choices[index];used.add(r.id);return r.id})}
@@ -150,6 +150,11 @@ let menuIds=makeMenu();
 function renderMenu(){$("dl").innerHTML=menuIds.filter(id=>id!==null).map(id=>{const r=R[id];return`<button class=m onclick="sh(${r.id})"><i>${T[r.t]}</i><span class=l></span><b>${r.n}</b></button>`}).join("")}
 function generateMenu(){const previous=new Set(menuIds.filter(id=>id!==null));menuIds=makeMenu(previous,true);renderMenu()}
 renderMenu();
+window.sh=sh;
+window.toggleFavorite=toggleFavorite;
+window.generateMenu=generateMenu;
+window.go=go;
+window.loadMore=()=>{shown+=60;go(1)};
 $("fv").onchange=()=>go();
 $("mn").oninput=()=>go();go();
 
