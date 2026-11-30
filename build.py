@@ -8,7 +8,7 @@ Downloads the recipes of the Hungarian Wikibooks cookbook (hu.wikibooks.org, pag
   python build.py --from-file F   re-parse pages saved as JSON [[title, text], ...]
   python build.py --selftest      run the parser self-test only
 """
-import json, pathlib, random, re, struct, sys, time, unicodedata, urllib.parse, urllib.request, zlib
+import hashlib, json, pathlib, random, re, struct, sys, time, unicodedata, urllib.parse, urllib.request, zlib
 from collections import Counter
 
 API = "https://hu.wikibooks.org/w/api.php"
@@ -568,7 +568,9 @@ if ("serviceWorker" in navigator) {
 
 def build_html(items):
     tpl = pathlib.Path("template.html").read_text(encoding="utf-8")
-    return tpl.replace("/*END*/", "")
+    data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    version = hashlib.sha256(data).hexdigest()[:16]
+    return tpl.replace("/*END*/", "").replace("/*DATA_VERSION*/", version)
 
 
 def selftest():
