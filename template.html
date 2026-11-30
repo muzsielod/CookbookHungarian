@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Szakács könyv</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&display=swap">
+<style>
+:root{--bg:#f2f4f1;--fg:#1c2a3e;--mu:#5d6a7a;--rim:#2f5d8a;--ln:#cfd7d3;--ac:#c4311f;--lf:#2f6b3f;--bo:#21302a;--ch:#efecdc;--in:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11171d;--fg:#e6ebee;--mu:#98a5b3;--rim:#6f9fcf;--ln:#2a3541;--ac:#ef6a55;--lf:#86c493;--bo:#1a2822;--in:#1a232d}}
+:root[data-theme=dark]{--bg:#11171d;--fg:#e6ebee;--mu:#98a5b3;--rim:#6f9fcf;--ln:#2a3541;--ac:#ef6a55;--lf:#86c493;--bo:#1a2822;--in:#1a232d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:auto;padding:18px 16px 32px}
+h1,h2,h3,b{font-family:Alegreya,Georgia,serif}
+h1{font-size:2.6rem;font-weight:800;line-height:1.05;margin:.3em 0 .5em}
+h2{font-size:1.5rem;margin:1.2em 0 .4em}h3{font-size:1.2rem;margin:1.2em 0 .3em}
+.mu,small{color:var(--mu)}
+.bo{background:var(--bo);color:var(--ch);border:5px solid var(--rim);border-radius:4px;padding:2px 18px 12px}
+.bo h2{margin:.5em 0 0}.bo small{color:var(--ch);opacity:.65}
+.m{display:flex;align-items:baseline;gap:10px;width:100%;padding:9px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.m i{font-style:normal;opacity:.65;flex:none}
+.l{flex:1;min-width:14px;border-bottom:2px dotted currentColor;opacity:.3}
+.m b{font-size:1.2rem;text-align:right}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+input,select{font:inherit;width:100%;padding:9px 10px;border:1.5px solid var(--rim);border-radius:6px;background:var(--in);color:var(--fg)}
+input[type=checkbox]{width:auto;accent-color:var(--lf);margin-right:8px}
+label{display:inline-block;margin:5px 16px 5px 0}
+.gl{font-weight:600;color:var(--lf)}
+details{margin:6px 0}summary{cursor:pointer;padding:4px 0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#out{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:32px}
+.r{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.p{flex:none;width:56px;height:56px;border-radius:50%;border:3px double var(--rim);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
+.p img{width:100%;height:100%;object-fit:cover}
+.r b{display:block;font-size:1.15rem;line-height:1.2}
+.r small{display:block}
+.gf{margin-left:auto;flex:none;font-size:.75rem;color:var(--lf);border:1px solid var(--lf);border-radius:99px;padding:1px 8px}
+dialog{width:min(580px,92%);max-height:90vh;border:0;border-radius:6px;background:var(--bg);color:var(--fg);padding:20px}
+dialog::backdrop{background:#000a}
+dialog .p{width:84px;height:84px;font-size:2.4rem;float:left;margin:0 14px 6px 0}
+dialog h2{margin:.1em 0}
+.hd{display:flow-root}
+.x{float:right;border:0;background:none;color:var(--fg);font-size:1.5rem;cursor:pointer}
+li{margin:.3em 0}ol li::marker{font:700 1.15em Alegreya,Georgia,serif;color:var(--ac)}
+a{color:var(--rim)}.gh{list-style:none;font-weight:700;margin-top:.8em}.more{grid-column:1/-1;margin:14px auto;padding:10px 18px;border:1.5px solid var(--rim);border-radius:6px;background:none;color:var(--fg);font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main id="mn">
+<h1>Szakács könyv</h1>
+<section class="bo"><h2>Napi menü</h2><small id="dt"></small><div id="dl"></div></section>
+<h2>Receptek</h2>
+<div class="f">
+<input id="q" type="search" placeholder="Keresés…" aria-label="Keresés">
+<select id="qm" aria-label="Keresés helye"><option value="m">Keresés mindenben<option value="n">Csak névben<option value="i">Csak hozzávalóban<option value="a">Csak allergénben</select>
+<select id="ft" aria-label="Típus"></select>
+<select id="fc" aria-label="Kategória"></select>
+<select id="so" aria-label="Rendezés"><option value="n">Név A–Z<option value="z">Név Z–A<option value="t">Típus szerint<option value="i">Hozzávalók száma<option value="l">Allergének száma</select>
+</div>
+<label class="gl"><input type="checkbox" id="gf">Csak gluténmentes</label>
+<details><summary>Allergén kizárása</summary><div id="al"></div></details>
+<p class="mu" id="cn"></p>
+<div id="out"></div>
+<p><small>A receptek a Wikikönyvek Szakácskönyv gyűjteményéből származnak (hu.wikibooks.org), CC BY-SA 4.0 licenc alatt, mindegyik saját forráslinkkel. A típust, a kategóriát és az allergéneket automatikusan, a hozzávalók szavai alapján határoztuk meg, ezért tévedhetnek: allergia esetén mindig ellenőrizd a hozzávalókat és a csomagolás címkéjét.</small></p>
+</main>
+<dialog id="dg"></dialog>
+<script>
+const $=i=>document.getElementById(i),
+T={elo:"Előétel",leves:"Leves",fo:"Főétel",des:"Desszert",egyeb:"Egyéb"},
+C={hal:"Hal",csirke:"Csirke",szarnyas:"Szárnyas",sertes:"Sertés",marha:"Marha",borju:"Borjú",vad:"Vad és bárány",vega:"Vegetáriánus",egyeb:"Egyéb"},
+E={hal:"🐟",csirke:"🍗",szarnyas:"🦆",sertes:"🥓",marha:"🥩",borju:"🐄",vad:"🦌",vega:"🥕",egyeb:"🍽️"},
+AL="Glutén,Rákfélék,Tojás,Hal,Földimogyoró,Szója,Tej,Diófélék,Zeller,Mustár,Szezámmag,Szulfitok,Csillagfürt,Puhatestűek".split(","),
+/* n név, t típus, c kategória, a allergének (,), i hozzávalók (|), m lépések (|), k kép (data URI, opcionális) */
+R=[
+{n:"Körözött",t:"elo",c:"vega",a:"Tej",i:"250 g tehéntúró|100 g vaj|1 db kisebb vöröshagyma|2 ek tejföl|1 ek pirospaprika|1 kk őrölt kömény|só",m:"A vajat hagyd szobahőmérsékleten megpuhulni.|A túrót törd össze villával, keverd a vajhoz és a tejfölhöz.|Add hozzá a lereszelt hagymát, a paprikát, a köményt és a sót.|Hűtőben pihentesd 1 órát, majd kenyérrel és zöldségekkel tálald."},
+{n:"Rántott gombafej",t:"elo",c:"vega",a:"Glutén,Tojás",i:"500 g nagy csiperkegomba|100 g finomliszt|2 db tojás|120 g zsemlemorzsa|sütőolaj|1 db citrom|só",m:"A gombafejeket tisztítsd meg, enyhén sózd meg.|Forgasd meg lisztben, felvert tojásban, majd zsemlemorzsában.|Bő, forró olajban süsd aranybarnára mindkét oldalukat.|Papírtörlőn csepegtesd le, citrommal tálald."},
+{n:"Tonhalkrém",t:"elo",c:"hal",a:"Hal,Tej",i:"2 db tonhalkonzerv (kb. 300 g)|80 g vaj|2 ek tejföl|1 db kisebb lilahagyma|1 db citrom leve|só, bors",m:"A tonhalat csepegtesd le, villával törd péppé.|Keverd össze a puha vajjal és a tejföllel.|Add hozzá az apróra vágott hagymát és a citromlevet, sózd, borsozd.|Hűtsd le, pirítóssal vagy friss zöldséggel kínáld."},
+{n:"Gulyásleves",t:"leves",c:"marha",a:"",i:"600 g marhalábszár|2 db vöröshagyma|2 ek zsír vagy olaj|1 ek pirospaprika|3 db burgonya|2 db sárgarépa|1 db paradicsom|1 db zöldpaprika|1 kk kömény|2 gerezd fokhagyma|só",m:"A hagymát zsíron üvegesre pirítsd, húzd le a tűzről, és keverd bele a paprikát.|Add hozzá a kockákra vágott húst, a köményt, a fokhagymát és a sót, majd fedő alatt, kevés vízzel párold 1 órát.|Önts fel 2 liter vízzel, add hozzá a répát, a paradicsomot és a paprikát.|Amikor a hús majdnem puha, tedd bele a kockázott burgonyát, és főzd készre (kb. 20 perc)."},
+{n:"Húsleves",t:"leves",c:"csirke",a:"Glutén,Tojás,Zeller",i:"1 db tyúk vagy 1 kg csirkecomb|3 db sárgarépa|2 db petrezselyemgyökér|1 db zellergumó (kb. 150 g)|1 db vöröshagyma|10 szem egész bors|100 g tojásos cérnametélt|só",m:"A húst hideg vízben tedd fel főni, forrás után szedd le a habját.|Add hozzá a megtisztított zöldségeket, a borsot és a sót.|Lassú tűzön főzd 2 órán át, amíg a hús megpuhul.|A levest szűrd le, a cérnametéltet külön főzd meg, és tálaláskor add hozzá."},
+{n:"Halászlé",t:"leves",c:"hal",a:"Hal",i:"1 kg ponty (tisztítva, darabolva)|3 db vöröshagyma|2 ek pirospaprika|1 db paradicsom|1 db csípős paprika|1,5 l víz|só",m:"A felaprított hagymát főzd puhára a vízben, majd passzírozd át.|Add hozzá a paprikát, a paradicsomot, a csípős paprikát és a sót.|Rakd bele a halat, és 15–20 percig főzd; ne kavard, csak rázogasd a fazekat.|Frissen, kenyérrel tálald."},
+{n:"Paprikás csirke nokedlivel",t:"fo",c:"csirke",a:"Glutén,Tej,Tojás",i:"800 g csirkecomb|2 db vöröshagyma|2 ek olaj|1 ek pirospaprika|1 db paradicsom|2 dl tejföl|1 ek liszt|Nokedlihez: 300 g finomliszt|2 db tojás|1,5 dl víz|só",m:"A hagymát olajon üvegesre pirítsd, add hozzá a paprikát, majd a sózott csirkét.|Add hozzá a paradicsomot, kevés vízzel fedő alatt párold 40 percig.|A tejfölt keverd el a liszttel, habard be vele a paprikást, és forrald össze.|A nokedlihez keverd simára a lisztet, a tojást, a vizet és a sót, szaggasd forró, sós vízbe, és főzd, amíg feljönnek a víz felszínére."},
+{n:"Rakott krumpli",t:"fo",c:"sertes",a:"Tej,Tojás",i:"1 kg burgonya|5 db tojás|300 g füstölt kolbász|3 dl tejföl|1 ek zsír vagy olaj|só, bors",m:"A burgonyát és a tojásokat főzd meg, hámozd meg, karikázd fel.|A kolbászt szeleteld fel.|Zsírozott tepsiben rétegezd: burgonya, tojás, kolbász, tejföl; ismételd.|A tetejére kenj tejfölt, 180 fokon 40 percig süsd, amíg aranybarna lesz."},
+{n:"Sült lazac citromos-kapros tejföllel",t:"fo",c:"hal",a:"Hal,Tej",i:"4 db lazacfilé (kb. 150 g)|1 ek olaj|1 db citrom|2 dl tejföl|1 csokor kapor|só, bors",m:"A halat sózd, borsozd, és olajon, bőrös felével lefelé süsd 4 percig, majd fordítsd meg.|A tejfölt keverd el a citromlével, a sóval és az apróra vágott kaporral.|Párolt zöldséggel vagy burgonyával, a mártással tálald."},
+{n:"Somlói galuska",t:"des",c:"vega",a:"Glutén,Tojás,Tej,Diófélék",i:"Piskótához: 4 db tojás|100 g cukor|100 g finomliszt|Krémhez: 4 dl tej|3 db tojássárgája|60 g cukor|2 ek kukoricakeményítő|Továbbá: 50 g darált dió|50 g étcsokoládé|2 ek kakaópor|2 dl habtejszín",m:"A tojásokat és a cukrot habosra verd, forgasd bele a lisztet, és 180 fokon süsd 20 percig.|A tejet, a sárgákat, a cukrot és a keményítőt főzd sűrű krémmé, hűtsd ki.|A kihűlt piskótát kockázd fel, rétegezd a krémmel és a dióval.|Öntsd rá az olvasztott csokoládét, szórd meg kakaóval, és habtejszínnel tálald."},
+{n:"Palacsinta",t:"des",c:"vega",a:"Glutén,Tej,Tojás",i:"250 g finomliszt|2 db tojás|4 dl tej|1 dl szódavíz|2 ek olaj|1 csipet só|baracklekvár a töltéshez",m:"Keverd csomómentesre a lisztet, a tojást, a tejet, a szódavizet és a sót.|Pihentesd 20 percig, majd add hozzá az olajat.|Forró, kevés olajjal kikent serpenyőben süsd aranysárgára mindkét oldalukat.|Töltsd meg lekvárral, hajtsd össze, és tálald."},
+{n:"Gesztenyepüré",t:"des",c:"vega",a:"Tej",i:"500 g főtt, hámozott gesztenye|100 g porcukor|2 dl tej|2 ek rum (elhagyható)|2 dl habtejszín",m:"A gesztenyét főzd puhára a tejjel és a porcukorral, majd turmixold simára.|Hűtsd ki, ízesítsd rummal.|Krumplinyomón nyomd át egy tányérra, a tetejére halmozz habtejszínt."},
+/*END*/];
+const nz=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),
+G=r=>!r.a.includes("Glutén"),
+pl=r=>`<span class=p>${r.k?`<img src="${r.k}" alt="">`:E[r.c]}</span>`,
+sub=r=>T[r.t]+", "+C[r.c].toLowerCase(),
+op=o=>Object.entries(o).map(([k,v])=>`<option value=${k}>${v}</option>`).join("");
+R.forEach((r,x)=>{r.id=x;r.a=r.a?r.a.split(","):[];r.i=r.i.split("|");r.m=r.m.split("|");r.s={n:nz(r.n),i:nz(r.i.join(" ")),a:nz(r.a.join(" "))}});
+$("ft").innerHTML='<option value="">Minden típus</option>'+op(T);
+$("fc").innerHTML='<option value="">Minden kategória</option>'+op(C);
+$("al").innerHTML=AL.map(a=>`<label><input type=checkbox value=${a}>${a}</label>`).join("");
+const cd=r=>`<button class=r onclick="sh(${r.id})">${pl(r)}<span><b>${r.n}</b><small>${sub(r)}</small></span>${G(r)?"<span class=gf>gluténmentes</span>":""}</button>`;
+function sh(x){const r=R[x],u=r.u?r.u.replace(/ /g,"_"):"",W="https://hu.wikibooks.org/";$("dg").innerHTML=`<button class=x aria-label="Bezárás" onclick="$('dg').close()">✕</button><div class=hd>${pl(r)}<h2>${r.n}</h2><small>${sub(r)}</small>${G(r)?" <span class=gf>gluténmentes</span>":""}</div><h3>Hozzávalók</h3><ul>${r.i.map(v=>`<li${v.endsWith(":")?" class=gh":""}>${v}</li>`).join("")}</ul><h3>Allergének</h3><p>${r.a.join(", ")||"Nincs jelölt allergén."}${u?"<br><small>Automatikus jelölés a hozzávalók alapján, ellenőrizd a címkéket.</small>":""}</p><h3>Elkészítés</h3><ol>${r.m.map(v=>`<li>${v}</li>`).join("")}</ol>${r.z?`<h3>Megjegyzés</h3><p>${r.z.split("|").join(" ")}</p>`:""}<p><small>${u?`Forrás: <a href="${W}wiki/${encodeURI(u)}" target=_blank rel=noopener>Wikikönyvek, ${r.u}</a> (<a href="${W}w/index.php?title=${encodeURIComponent(u)}&amp;action=history" target=_blank rel=noopener>szerzők</a>), CC BY-SA 4.0 licenc.${r.f?" Eredeti forrás: "+r.f+".":""}`:"Saját szerkesztésű recept, hagyományos módszer alapján."}</small></p>`;$("dg").showModal()}
+let shown=60;
+function go(keep){if(!keep)shown=60;
+const q=nz($("q").value.trim()),m=$("qm").value,t=$("ft").value,c=$("fc").value,k=$("so").value,g=$("gf").checked,
+x=[...document.querySelectorAll("#al input:checked")].map(i=>i.value),
+nm=(a,b)=>a.n.localeCompare(b.n,"hu"),ty=Object.keys(T),
+L=R.filter(r=>(!t||r.t==t)&&(!c||r.c==c)&&(!g||G(r))&&x.every(a=>!r.a.includes(a))&&(!q||(m=="n"?r.s.n:m=="i"?r.s.i:m=="a"?r.s.a:r.s.n+" "+r.s.i+" "+r.s.a).includes(q)));
+L.sort((a,b)=>k=="z"?nm(b,a):k=="t"?ty.indexOf(a.t)-ty.indexOf(b.t)||nm(a,b):k=="i"?a.i.length-b.i.length||nm(a,b):k=="l"?a.a.length-b.a.length||nm(a,b):nm(a,b));
+$("cn").textContent=L.length+" recept";
+$("out").innerHTML=L.slice(0,shown).map(r=>cd(r)).join("")+(L.length>shown?`<button class=more onclick="shown+=60;go(1)">További receptek (${L.length-shown})</button>`:"")||"<p class=mu>Nincs találat. Próbálj kevesebb szűrőt használni.</p>"}
+const D=new Date(),sd=Math.floor((D-D.getTimezoneOffset()*6e4)/864e5);
+$("dt").textContent=D.toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric"});
+$("dl").innerHTML=["elo","leves","fo","des"].map((t,j)=>{const L=R.filter(r=>r.t==t);if(!L.length)return"";const r=L[(sd*1009+j*5)%L.length];return`<button class=m onclick="sh(${r.id})"><i>${T[t]}</i><span class=l></span><b>${r.n}</b></button>`}).join("");
+$("mn").oninput=()=>go();go();
+</script>
+</body>
+</html>
