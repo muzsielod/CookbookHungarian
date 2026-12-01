@@ -1,15 +1,3 @@
-SPDX-License-Identifier: GPL-2.0-or-later
-
-This project is licensed under the GNU General Public License, version 2.0 or
-(at your option) any later version.
-
-Scope note: This license applies only to original project-authored software,
-build code, and template files. It does not apply to recipe text, translations,
-recipe datasets, images, or other source-derived content, which remain governed
-by the individual licenses and attribution notices recorded for those items.
-In particular, CC BY-SA content and adaptations retain their attribution and
-ShareAlike obligations. Third-party dependencies retain their own licenses.
-
                     GNU GENERAL PUBLIC LICENSE
                        Version 2, June 1991
 
