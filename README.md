@@ -45,3 +45,13 @@ GitHub Pages is another option, but GitHub Free supports it only for public repo
 - Recipe amounts in historical adaptations may be estimates.
 - Automatically classified categories and allergen indicators are informational only. Always verify ingredients and packaging labels, especially for allergies.
 - For future additions, prefer public-domain historical works or recipes with an explicit open licence. Do not copy modern recipe-site text without permission.
+
+## Disclaimer
+
+**Development and content status.** This cookbook website and its recipe collection are in development. Recipes, translations, adaptations, category labels, quantities, timings, and cooking instructions have not all been independently tested or professionally reviewed. Historical recipes may omit modern measurements, and estimated quantities may produce different results depending on ingredients, equipment, and technique.
+
+**Food and allergy safety.** Content is provided for general culinary information, not medical, nutritional, or food-safety advice. Ingredient and allergen indicators may be incomplete or wrong. Always inspect the original ingredient packaging, verify allergens and cross-contact risks, use safe food-handling practices, and check that food is thoroughly cooked. Do not rely on this site to determine whether a dish is safe for a person with an allergy, intolerance, or medical dietary requirement.
+
+**No warranty or liability.** This software and content are provided “AS IS”, without warranties or guarantees of any kind. To the fullest extent permitted by applicable law, the author and contributors disclaim responsibility and liability for loss or damage arising from use of the site, recipes, translations, or generated content, including illness, allergic reactions, food spoilage, property damage, or data loss. Nothing in this notice excludes liability that cannot lawfully be excluded.
+
+**Reuse and licensing.** The repository's `LICENSE` applies only to original software/build code and template files identified as project-authored. Recipe text, translations, datasets, images, and other source-derived material are not relicensed by that file: each item remains governed by the license and attribution recorded for its source. In particular, CC BY-SA material and adaptations must retain the required attribution and ShareAlike terms. Check each item's source and license before copying, modifying, or redistributing it.
